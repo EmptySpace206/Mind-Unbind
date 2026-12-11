@@ -74,7 +74,7 @@ namespace MindMove
         // For 1000 randomized 80-move games, the mean difference for 30 vs. 60 states = 1.86, StdDev = 1.48. 95% upper-bound CI = 4.76.
         //
         // Note the core loop calculations could be parallelized, making it faster, enabling a higher StateCount.
-        public const int StateCount = 30;
+        public const int StateCount = 20; //30; Reducing to 20 states since the accuracy different is small (< 1 point per 300 move game). 
         public const double BaseDiffPerState = 4.0 / StateCount; 
 
         public static readonly List<Move> MoveWeights = new List<Move>();
