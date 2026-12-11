@@ -226,9 +226,33 @@ namespace CocosSharp
             }
 
             child.Parent = this;
-            _children.Add(child);
             _childInsertOrder[child] = ++_nextInsertOrder;
-            _childrenSortDirty = true;
+            if (_childrenSortDirty)
+            {
+                // A ZOrder change is pending; render will sort the batch once.
+                _children.Add(child);
+            }
+            else
+            {
+                // Insert after existing siblings with the same ZOrder. The new child
+                // has the newest insertion ID, so this preserves stable draw ordering
+                // without sorting the entire growing stroke history on every addition.
+                int low = 0;
+                int high = _children.Count;
+                while (low < high)
+                {
+                    int middle = low + (high - low) / 2;
+                    if (_children[middle].ZOrder <= child.ZOrder)
+                    {
+                        low = middle + 1;
+                    }
+                    else
+                    {
+                        high = middle;
+                    }
+                }
+                _children.Insert(low, child);
+            }
         }
 
         public void AddChild(CCNode child, int zOrder)
@@ -245,7 +269,8 @@ namespace CocosSharp
             {
                 _childInsertOrder.Remove(child);
                 child.Parent = null;
-                _childrenSortDirty = true;
+                // Removing a child cannot change the relative order of its siblings.
+                // Preserve any pending sort, but do not schedule one just for removal.
             }
         }
 

@@ -536,9 +536,13 @@ namespace MindMove.Cocos
             mLayer.AddChild(mTraceLine);
 
             mGuide = new DrawNode();
+            // These nodes stay above strokes/glitter without reordering the entire
+            // layer whenever a new stroke is added or an old glitter dot expires.
+            mGuide.ZOrder = int.MaxValue;
             mLayer.AddChild(mGuide);
 
             mGuideRing = new DrawNode();
+            mGuideRing.ZOrder = int.MaxValue - 1;
             mLayer.AddChild(mGuideRing);
 
             if (mGlitterDots.Count > 0)
@@ -3521,9 +3525,6 @@ namespace MindMove.Cocos
             mGuideRing.Clear();
             mGuideRing.Cleanup();
             mGuideRing.Visible = false;
-
-            mGuideRing.ZOrder = mLayer.ChildrenCount; // Keep on top, but under main guide
-            mGuide.ZOrder = mLayer.ChildrenCount + 1; // Keep guide on top
 
             // Set the dot color based on the line coloring (relative angle). Heuristics to keep it from feeling jarring. 
             DrawColor dotColor = mScoredDraws.Count > 0 ? mScoredDraws[mScoredDraws.Count - 1].color : mGuideBaseColor;
