@@ -502,6 +502,7 @@ namespace MindMove.Cocos
 
             mDrawHistoryVisual = null;
             mDrawHistoryVisualColoredLine = null;
+            mRetainedDrawHistory = null;
             mDrawHistoryLastRenderedCount = 0;
             mDrawHistoryLastReplayMode = false;
             mDrawHistoryLastXIncrement = 0;
@@ -3823,6 +3824,7 @@ namespace MindMove.Cocos
 
         DrawNode mDrawHistoryVisual;
         DrawNode mDrawHistoryVisualColoredLine;
+        RetainedDrawHistory mRetainedDrawHistory;
         int mDrawHistoryLastRenderedCount = 0;
         bool mDrawHistoryLastReplayMode = false;
         float mDrawHistoryLastStartX = 0;
@@ -3863,6 +3865,28 @@ namespace MindMove.Cocos
                 endIndex = mScoredDraws.Count;
             }
 
+            if (highlightFactors == null)
+            {
+                if (mRetainedDrawHistory == null)
+                {
+                    mRetainedDrawHistory = new RetainedDrawHistory();
+                    mLayer.AddChild(mRetainedDrawHistory);
+                }
+
+                float historyLineWidth = TraceLineWidth * 1.4f;
+                if (replayMode) { historyLineWidth *= 0.875f; }
+                mRetainedDrawHistory.SetHistory(mScoredDraws, startIndex, endIndex,
+                    startX, endX, minY, maxY, xIncrement, historyLineWidth,
+                    mThemeColors.BackgroundColor, mThemeColors.AveragedColor12);
+                mRetainedDrawHistory.Visible = true;
+                if (mDrawHistoryVisual != null) { mDrawHistoryVisual.Visible = false; }
+                if (mDrawHistoryVisualColoredLine != null) { mDrawHistoryVisualColoredLine.Visible = false; }
+                return;
+            }
+
+            // Highlight colors depend on the complete selection, so rebuild that view
+            // using the existing path. Normal drawing/replay keep their retained samples.
+            if (mRetainedDrawHistory != null) { mRetainedDrawHistory.Visible = false; }
             bool fullRedraw = true;
             // Non-replay history uses dynamic X scaling that changes every move,
             // so it must be fully redrawn each move to stay visually correct.
