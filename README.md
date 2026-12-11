@@ -24,7 +24,8 @@ While you endeavor to vary curves as best you can, your signature habits lurk in
 <img width="1078" height="712" alt="ScoreIncrease3" src="https://github.com/user-attachments/assets/d20418c7-fb4e-4ace-8af2-627a311db14a" />
 
 ------------
-![MainExample](https://github.com/user-attachments/assets/8ff407e9-5e4a-4590-84b6-29496ffecd79)
+<img width="3234" height="2136" alt="Examples2" src="https://github.com/user-attachments/assets/df2070e0-fab6-4026-aabb-f1fa93f62106" />
+
 
 
 
