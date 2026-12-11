@@ -779,11 +779,13 @@ namespace MindMove.Cocos
                 // The constructor still honors individual color locks.
                 mThemeColors = new ThemeColors(mThemeColorIndex);
 
+                // TODO: Don't copy this from Init()
+                DrawColor tempBright = ThemeColors.AdjustColorsForMultipler(1.8, mThemeColors.BackgroundColor);
+                mBrightBackground = new DrawColor(tempBright.R, tempBright.G, tempBright.B, 209);
+
                 // Rebuild visuals on the existing layer to avoid scene/layer churn
                 // during touch handling.
-                TerminateBadges();
                 mLayer.RemoveAllChildren();
-                mIdleGlitterDots.Clear();
 
                 mThemeColors.CreateBackground(ref mLayer);
                 CreateTitle();
@@ -1082,7 +1084,7 @@ namespace MindMove.Cocos
                 {
                     mPendingThemeRefresh = false;
                     mThemeColorIndex = mPendingThemeIndex;
-                    RefreshColorPickerOverlay();
+                    RefreshColorPickerOverlay();               
                 }
 
                 if (DateTime.UtcNow.Ticks > (mTicksLastPulsate + (SharedParams.PulsatePeriod * TimeSpan.TicksPerMillisecond)))

@@ -433,7 +433,7 @@ namespace MindMove.Cocos
             GetBestScores();
 
             mThemeColors.CreateBackground(ref mLayer);
-            mGuideBaseColor = ThemeColors.AverageColors(mThemeColors.DistinctColorA, mThemeColors.DistinctColorB);
+            mGuideBaseColor = mThemeColors.AveragedColor;
 
             mTimerOrBonusLabelColorBase = mPlayMode == PlayMode.VoidStormV2 ? mThemeColors.Text : ThemeColors.AdjustColorsForMultipler(TimerColorBaseMult, mThemeColors.Text);
 
@@ -3527,22 +3527,14 @@ namespace MindMove.Cocos
             mGuideRing.Cleanup();
             mGuideRing.Visible = false;
 
-            // Set the dot color based on the line coloring (relative angle). Heuristics to keep it from feeling jarring. 
-            DrawColor dotColor = mScoredDraws.Count > 0 ? mScoredDraws[mScoredDraws.Count - 1].color : mGuideBaseColor;
-            if (!mSnapGridMode && mScoredDraws.Count >= 2)
-            {
-                // Give the color changes a smoother feel
-                dotColor = ThemeColors.AverageColors(dotColor, mScoredDraws[mScoredDraws.Count - 2].color);
-            }
-
             if (mSnapGridMode)
             {
                 float radius2 = radius + GuideLargeDotRadius;
                 DrawPoint ptOrigin = mHistory.GetSnapGridOriginPoint();
 
                 double colorWeight = mHistory.GetAggregateDistance() / mUpdateDistance;
-                DrawColor color1 = ThemeColors.AverageColorsWeighted(mThemeColors.BackgroundColor, colorWeight, dotColor);
-                DrawColor color2 = ThemeColors.AverageColorsWeighted(mThemeColors.BackgroundColor, 1 - colorWeight, dotColor);
+                DrawColor color1 = ThemeColors.AverageColorsWeighted(mThemeColors.BackgroundColor, colorWeight, mGuideBaseColor);
+                DrawColor color2 = ThemeColors.AverageColorsWeighted(mThemeColors.BackgroundColor, 1 - colorWeight, mGuideBaseColor);
 
                 if (mMovesRemaining > 0 && !mEndRoundEarly)
                 {
@@ -3599,7 +3591,7 @@ namespace MindMove.Cocos
                     float x_ = x + (radius * (((float)Math.Cos(((double)j * radianStep)))));
                     float y_ = y + (radius * (((float)Math.Sin(((double)j * radianStep)))));
                     DrawPoint pt = new DrawPoint(x_, y_);
-                    mGuide.DrawSolidCircle(pt, dotRadius, dotColor);
+                    mGuide.DrawSolidCircle(pt, dotRadius, mGuideBaseColor);
                 }
             }
 

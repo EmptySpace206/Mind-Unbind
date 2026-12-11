@@ -59,12 +59,6 @@ namespace MindMove.Cocos
                 layer.AddChild(line);
             }
 
-            // IMPORTANT: redraw paths should replace previous primitives,
-            // not append indefinitely. Appending caused gradual slowdown
-            // as rounds progressed and lines were redrawn frequently.
-            line.Clear();
-            line.Visible = false;
-
             DrawColor actualColor = color;
             if (drawAngles)
             {
