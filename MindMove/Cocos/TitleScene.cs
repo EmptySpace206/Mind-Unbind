@@ -82,6 +82,9 @@ namespace MindMove.Cocos
         DrawRect mDemoBounds;
 
         DrawLabel mSoundLabel;
+#if LEADERBOARDS
+        DrawNode mLeaderboardIconMain;
+#endif
         int mSoundVersion = 0;
 
         bool mPendingThemeRefresh = false;
@@ -137,6 +140,9 @@ namespace MindMove.Cocos
             mModesMenu = null;
             mTutorialHeaderText = null;
             mSoundLabel = null;
+#if LEADERBOARDS
+            mLeaderboardIconMain = null;
+#endif
 
             mThemeColors = new ThemeColors(mThemeColorIndex);
             mThemeColors.CreateBackground(ref mLayer);
@@ -322,6 +328,9 @@ namespace MindMove.Cocos
 
             SetSoundLabel();
             DrawColorThemeChangeButton();
+#if LEADERBOARDS
+            CreateLeaderboardIcon();
+#endif
 
             this.Schedule();
         }
@@ -362,6 +371,48 @@ namespace MindMove.Cocos
 
             mLayer.AddChild(mSoundLabel);
         }
+
+#if LEADERBOARDS
+        void CreateLeaderboardIcon()
+        {
+            if (mLeaderboardIconMain != null)
+            {
+                mLayer.RemoveChild(mLeaderboardIconMain);
+                mLeaderboardIconMain = null;
+            }
+
+            mLeaderboardIconMain = new DrawNode();
+            mLayer.AddChild(mLeaderboardIconMain);
+
+            DrawPoint center = new DrawPoint(mLayer.ContentSize.Width * 0.06f, mLayer.ContentSize.Height * 0.03f);
+            float inc = mLayer.ContentSize.Width * 0.015f;
+            if (mLayer.ContentSize.Height / mLayer.ContentSize.Width < SharedParams.SizeAdjustRatioThreshold)
+            {
+                inc *= (mLayer.ContentSize.Height / mLayer.ContentSize.Width) / SharedParams.SizeAdjustRatioThreshold;
+            }
+
+            mLeaderboardIconMain.DrawLine(
+                from: new DrawPoint(center.X - inc * 1.5f, center.Y - (inc * 2)),
+                to: new DrawPoint(center.X - inc * 1.5f, center.Y),
+                color: mThemeColors.AveragedColor12,
+                lineWidth: inc * SharedParams.TwoThirds,
+                lineCap: CCLineCap.Butt);
+
+            mLeaderboardIconMain.DrawLine(
+                from: new DrawPoint(center.X, center.Y - (inc * 2)),
+                to: new DrawPoint(center.X, center.Y + (inc * 2)),
+                color: mThemeColors.AveragedColor13,
+                lineWidth: inc * SharedParams.TwoThirds,
+                lineCap: CCLineCap.Butt);
+
+            mLeaderboardIconMain.DrawLine(
+                from: new DrawPoint(center.X + inc * 1.5f, center.Y - (inc * 2)),
+                to: new DrawPoint(center.X + inc * 1.5f, center.Y + inc),
+                color: mThemeColors.AveragedColor23,
+                lineWidth: inc * SharedParams.TwoThirds,
+                lineCap: CCLineCap.Butt);
+        }
+#endif
 
         private void DrawColorThemeChangeButton(bool pulsateMode = false)
         {
@@ -499,6 +550,19 @@ namespace MindMove.Cocos
                     {
                         ShowModeMenuOverlay(cModes);
                     }
+#if LEADERBOARDS
+                    else if (location.X < mLayer.ContentSize.Width * 0.12f && location.Y < mLayer.ContentSize.Height * 0.06f)
+                    {
+                        if (MainActivity.Current.IsSignedIn())
+                        {
+                            MainActivity.Current.ShowLeaderboard();
+                        }
+                        else
+                        {
+                            MainActivity.Current.SignInToGooglePlay();
+                        }
+                    }
+#endif
                     else if (location.X > mLayer.ContentSize.Width * 0.82f && location.Y < mLayer.ContentSize.Height * 0.06f)
                     {
                         mSoundVersion++;

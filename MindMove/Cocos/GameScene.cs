@@ -3182,22 +3182,34 @@ namespace MindMove.Cocos
 
                         if (mLongContinuitySeries)
                         {
-                            double oldBestScore = mContinuityLongSeriesBestScore;
+                            bool immediateBestScore = false;
 
                             if (seriesAverage * 100 > mContinuityLongSeriesBestScore)
                             {
+                                immediateBestScore = true;
                                 mContinuityLongSeriesBestScore = seriesAverage * 100;
                                 MainActivity.SaveIntValue((int)(100 * mContinuityLongSeriesBestScore), SharedParams.ContinuityBestScoreLongSeries);
+                            }
+
+                            if (seriesAverage * 100 > MinScoreForLeaderboard)
+                            {
+                                MainActivity.Current.SubmitBestContinuityScoreLongSeries((float)(seriesAverage * 100f), immediateBestScore);
                             }
                         }
                         else
                         {
-                            double oldBestScore = mContinuitySeriesBestScore;
+                            bool immediateBestScore = false;
 
                             if (seriesAverage * 100 > mContinuitySeriesBestScore)
                             {
+                                immediateBestScore = true;
                                 mContinuitySeriesBestScore = seriesAverage * 100;
                                 MainActivity.SaveIntValue((int)(100 * mContinuitySeriesBestScore), SharedParams.ContinuityBestScore);
+                            }
+
+                            if (seriesAverage * 100 > MinScoreForLeaderboard)
+                            {
+                                MainActivity.Current.SubmitBestContinuityScore((float)(seriesAverage * 100f), immediateBestScore);
                             }
                         }
 
@@ -3216,6 +3228,11 @@ namespace MindMove.Cocos
                         immediateBestScore = true;
                         mVoidStormBestScore = mFinalScore * 100;
                         MainActivity.SaveIntValue((int)(100 * mVoidStormBestScore), SharedParams.VoidStormBestScore);
+                    }
+
+                    if (mFinalScore * 100 > (MinScoreForLeaderboard - 10))
+                    {
+                        MainActivity.Current.SubmitBestVoidStormScore((float)(mFinalScore * 100f), immediateBestScore);
                     }
 
                     // Check for new achievement.
@@ -3252,11 +3269,13 @@ namespace MindMove.Cocos
                 {
                     double oldBestScore = mBestScore;
                     double oldBestTargetAnglesScore = mBestLongGameScore;
+                    bool immediateBestScore = false;
 
                     if (mLongGameEnabled)
                     {
                         if (mFinalScore * 100 > mBestLongGameScore)
                         {
+                            immediateBestScore = true;
                             mBestLongGameScore = mFinalScore * 100;
                             MainActivity.SaveIntValue((int)(100 * mBestLongGameScore), SharedParams.BestTargetAnglesScore);
                         }
@@ -3265,11 +3284,24 @@ namespace MindMove.Cocos
                     {
                         if (mFinalScore * 100 > mBestScore)
                         {
+                            immediateBestScore = true;
                             mBestScore = mFinalScore * 100;
                             MainActivity.SaveIntValue((int)(100 * mBestScore), SharedParams.StandardBestScore);
                         }
                     }
                     UpdatePositiveAvgScores();
+
+                    if (mFinalScore * 100 > MinScoreForLeaderboard)
+                    {
+                        if (mLongGameEnabled)
+                        {
+                            MainActivity.Current.SubmitLongGameScore((float)(mFinalScore * 100f), immediateBestScore);
+                        }
+                        else
+                        {
+                            MainActivity.Current.SubmitBestBasicScore((float)(mFinalScore * 100f), immediateBestScore);
+                        }
+                    }
 
                     // Check for new achievement.
                     // Note: We do 'if' rather than 'else if' so we don't skip over achivements.

@@ -8,6 +8,12 @@ namespace MindMove.Cocos
 {
     public static class SharedParams
     {
+        // Central compile-time switch for Google Play sign-in and leaderboards.
+        // Set false and rebuild to exclude their code, packages, UI, and IDs.
+        // Reload the project after changing this switch inside Visual Studio.
+        // MindMove.csproj translates this declaration into the global LEADERBOARDS symbol.
+        public const bool EnableLeaderboards = true;
+
         //
         // Frequently used values
         //
