@@ -11,10 +11,10 @@
   <string name="achievement_skilled_scribbler" translatable="false">CgkI0PmB18wWEAIQBA</string>
   <!--achievement Dynamic Doodler-->
   <string name="achievement_dynamic_doodler" translatable="false">CgkI0PmB18wWEAIQBQ</string>
-  <!--achievement Unbound Fluidity-->
-  <string name="achievement_unbound_fluidity" translatable="false">CgkI0PmB18wWEAIQBg</string>
-  <!--achievement Endless Change: Oceans-->
-  <string name="achievement_endless_change_oceans" translatable="false">CgkI0PmB18wWEAIQBw</string>
+  <!--achievement Continual Changer-->
+  <string name="achievement_continual_changer" translatable="false">CgkI0PmB18wWEAIQBg</string>
+  <!--achievement Waves-->
+  <string name="achievement_waves" translatable="false">CgkI0PmB18wWEAIQBw</string>
   <!--achievement Storm Braver-->
   <string name="achievement_storm_braver" translatable="false">CgkI0PmB18wWEAIQCA</string>
   <!--achievement Void Survivor-->
@@ -31,22 +31,20 @@
   <string name="achievement_emerging_change" translatable="false">CgkI0PmB18wWEAIQEA</string>
   <!--achievement Move Like Water-->
   <string name="achievement_move_like_water" translatable="false">CgkI0PmB18wWEAIQEg</string>
-  <!--achievement Endless Change: Droplets-->
-  <string name="achievement_endless_change_droplets" translatable="false">CgkI0PmB18wWEAIQGA</string>
-  <!--achievement Endless Change: Streams-->
-  <string name="achievement_endless_change_streams" translatable="false">CgkI0PmB18wWEAIQGQ</string>
-  <!--achievement Endless Change: Rivers-->
-  <string name="achievement_endless_change_rivers" translatable="false">CgkI0PmB18wWEAIQGg</string>
+  <!--achievement Patterns-->
+  <string name="achievement_patterns" translatable="false">CgkI0PmB18wWEAIQGA</string>
+  <!--achievement Shapes-->
+  <string name="achievement_shapes" translatable="false">CgkI0PmB18wWEAIQGQ</string>
+  <!--achievement Angles-->
+  <string name="achievement_angles" translatable="false">CgkI0PmB18wWEAIQGg</string>
   <!--leaderboard Mind Stream-->
-  <string name="leaderboard_mind_stream" translatable="false">CgkI0PmB18wWEAIQGw</string>
+  <string name="leaderboard_mind_stream" translatable="false">CgkI0PmB18wWEAIQIg</string>
+  <!--leaderboard Mind Stream (Long)-->
+  <string name="leaderboard_mind_stream_long" translatable="false">CgkI0PmB18wWEAIQIw</string>
   <!--leaderboard Void Storm-->
-  <string name="leaderboard_void_storm" translatable="false">CgkI0PmB18wWEAIQHA</string>
-  <!--leaderboard Ring of Fluidity-->
-  <string name="leaderboard_ring_of_fluidity" translatable="false">CgkI0PmB18wWEAIQHg</string>
-  <!--leaderboard Change Challenge-->
-  <string name="leaderboard_change_challenge" translatable="false">CgkI0PmB18wWEAIQHw</string>
-  <!--leaderboard Configurations (Long)-->
-  <string name="leaderboard_configurations_long" translatable="false">CgkI0PmB18wWEAIQIQ</string>
-  <!--leaderboard 100+ Avg Streak (Mind Stream + Configurations)-->
-  <string name="leaderboard_100_avg_streak_mind_stream__configurations" translatable="false">CgkI0PmB18wWEAIQIA</string>
+  <string name="leaderboard_void_storm" translatable="false">CgkI0PmB18wWEAIQJA</string>
+  <!--leaderboard Shifting Seeds-->
+  <string name="leaderboard_shifting_seeds" translatable="false">CgkI0PmB18wWEAIQJQ</string>
+  <!--leaderboard Shifting Seeds (Long)-->
+  <string name="leaderboard_shifting_seeds_long" translatable="false">CgkI0PmB18wWEAIQJg</string>
 </resources>
