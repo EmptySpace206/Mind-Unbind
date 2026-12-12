@@ -16,6 +16,12 @@
     <Nullable>disable</Nullable>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- C# #define directives are file-local. Read the central SharedParams switch
+         at project evaluation so packages, resources, and every #if agree. -->
+    <LeaderboardsEnabled Condition="'$(LeaderboardsEnabled)' == ''">$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/Cocos/SharedParams.cs')), '(?m)^\s*public\s+const\s+bool\s+EnableLeaderboards\s*=\s*true\s*;'))</LeaderboardsEnabled>
+    <DefineConstants Condition="'$(LeaderboardsEnabled)' == 'true'">$(DefineConstants);LEADERBOARDS</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <AndroidUseSharedRuntime>True</AndroidUseSharedRuntime>
     <AndroidLinkMode>None</AndroidLinkMode>
@@ -42,5 +48,14 @@
   <ItemGroup>
     <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <PackageReference Include="SkiaSharp.Views" Version="3.119.4" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LeaderboardsEnabled)' == 'true'">
+    <!-- Keep the V1 Games API and legacy Google Sign-In. Newer releases remove
+         these APIs or require .NET 10; these versions support .NET 9. -->
+    <PackageReference Include="Xamarin.GooglePlayServices.Games" Version="123.2.0.5" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="121.3.0.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LeaderboardsEnabled)' != 'true'">
+    <AndroidResource Remove="Resources\values\games-ids.xml" />
   </ItemGroup>
 </Project>
