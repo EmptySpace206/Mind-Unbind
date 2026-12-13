@@ -34,6 +34,11 @@ namespace MindMove.Cocos
         int sourceStart;
         float startX, endX, minY, maxY, xIncrement, innerWidth;
         DrawColor backgroundColor, borderColor;
+        SKBitmap cachedGraph;
+        SKCanvas cachedCanvas;
+        bool cacheDirty = true;
+        float cachedHeight, cacheLeft, cacheTop;
+        byte cachedOpacity;
 
         public void SetHistory(List<ScoredDraw> history, int start, int end,
             float graphStartX, float graphEndX, float graphMinY, float graphMaxY,
@@ -48,6 +53,11 @@ namespace MindMove.Cocos
             bool reset = !ReferenceEquals(source, history) || sourceStart != start ||
                 count < samples.Count ||
                 (samples.Count > 0 && !ReferenceEquals(lastRetainedMove, history[start + samples.Count - 1]));
+            cacheDirty |= reset || count != samples.Count ||
+                startX != graphStartX || endX != graphEndX ||
+                minY != graphMinY || maxY != graphMaxY ||
+                xIncrement != step || innerWidth != lineWidth ||
+                !SameColor(backgroundColor, background) || !SameColor(borderColor, border);
             if (reset) { samples.Clear(); }
 
             source = history;
@@ -72,7 +82,68 @@ namespace MindMove.Cocos
         static SKColor ToColor(DrawColor color, byte opacity) =>
             new SKColor(color.R, color.G, color.B, (byte)(color.A * (opacity / 255f)));
 
+        static bool SameColor(DrawColor first, DrawColor second) =>
+            first.R == second.R && first.G == second.G && first.B == second.B && first.A == second.A;
+
         protected override void RenderSelf(SKCanvas canvas, float height)
+        {
+            if (cacheDirty || cachedGraph == null || cachedHeight != height || cachedOpacity != Opacity)
+            {
+                RebuildCache(height);
+            }
+
+            canvas.DrawBitmap(cachedGraph, cacheLeft, cacheTop);
+        }
+
+        void RebuildCache(float height)
+        {
+            float left = Math.Min(startX, Math.Min(endX, startX + samples.Count * xIncrement));
+            float right = Math.Max(startX, Math.Max(endX, startX + samples.Count * xIncrement));
+            float bottom = Math.Min(minY, maxY);
+            float top = Math.Max(minY, maxY);
+            for (int i = 0; i < samples.Count; i++)
+            {
+                float y = (float)(minY + (maxY - minY) * (1 - samples[i].Angle));
+                bottom = Math.Min(bottom, y);
+                top = Math.Max(top, y);
+            }
+
+            // Include round caps and antialiasing, and keep the original pixel phase.
+            float padding = Math.Max(1, Math.Abs(innerWidth) * 1.667f) + 2;
+            cacheLeft = MathF.Floor(left - padding);
+            cacheTop = MathF.Floor(height - top - padding);
+            int width = Math.Max(1, (int)MathF.Ceiling(right + padding - cacheLeft));
+            int bitmapHeight = Math.Max(1, (int)MathF.Ceiling(height - bottom + padding - cacheTop));
+            if (cachedGraph == null || cachedGraph.Width != width || cachedGraph.Height != bitmapHeight)
+            {
+                cachedCanvas?.Dispose();
+                cachedGraph?.Dispose();
+                cachedGraph = new SKBitmap(new SKImageInfo(width, bitmapHeight,
+                    SKColorType.Rgba8888, SKAlphaType.Premul));
+                cachedCanvas = new SKCanvas(cachedGraph);
+            }
+
+            cachedCanvas.Clear(SKColors.Transparent);
+            cachedCanvas.Save();
+            cachedCanvas.Translate(-cacheLeft, -cacheTop);
+            DrawHistory(cachedCanvas, height);
+            cachedCanvas.Restore();
+            cachedHeight = height;
+            cachedOpacity = Opacity;
+            cacheDirty = false;
+        }
+
+        public override void Dispose()
+        {
+            cachedCanvas?.Dispose();
+            cachedCanvas = null;
+            cachedGraph?.Dispose();
+            cachedGraph = null;
+            cacheDirty = true;
+            base.Dispose();
+        }
+
+        void DrawHistory(SKCanvas canvas, float height)
         {
             // Match CCDrawNode's current width convention (argument is half the stroke).
             paint.Style = SKPaintStyle.Stroke;

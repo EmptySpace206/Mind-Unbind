@@ -387,6 +387,8 @@ namespace MindMove.Cocos
         public override void OnExit()
         {
             base.OnExit();
+            mRetainedDrawHistory?.Dispose();
+            mRetainedDrawHistory = null;
 
             try
             {
@@ -412,6 +414,7 @@ namespace MindMove.Cocos
             mPulsate.ResetScaleFactor();
             mHasLastGuidePoint = false;
 
+            mRetainedDrawHistory?.Dispose();
             mLayer.RemoveAllChildren();
 
             if (mPlayMode == PlayMode.Continuity)
