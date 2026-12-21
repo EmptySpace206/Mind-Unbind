@@ -10,8 +10,8 @@
     <MonoAndroidAssetsPrefix>Assets</MonoAndroidAssetsPrefix>
     <AndroidEnableSGenConcurrent>true</AndroidEnableSGenConcurrent>
     <AndroidUseAapt2>true</AndroidUseAapt2>
-    <TargetFramework>net9.0-android36.0</TargetFramework>
-    <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
+    <TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -50,10 +50,7 @@
     <PackageReference Include="SkiaSharp.Views" Version="3.119.4" />
   </ItemGroup>
   <ItemGroup Condition="'$(LeaderboardsEnabled)' == 'true'">
-    <!-- Keep the V1 Games API and legacy Google Sign-In. Newer releases remove
-         these APIs or require .NET 10; these versions support .NET 9. -->
-    <PackageReference Include="Xamarin.GooglePlayServices.Games" Version="123.2.0.5" />
-    <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="121.3.0.1" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Games.V2" Version="122.1.0.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(LeaderboardsEnabled)' != 'true'">
     <AndroidResource Remove="Resources\values\games-ids.xml" />

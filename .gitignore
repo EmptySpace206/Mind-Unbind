@@ -1,0 +1,37 @@
+# Visual Studio and user-specific settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+TestResults/
+[Bb]uild[Ll]og.*
+
+# NuGet packages
+**/[Pp]ackages/
+*.nupkg
+*.snupkg
+
+# Android build output and signing credentials
+*.apk
+*.aab
+*.ap_
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Operating system files
+Thumbs.db
+.DS_Store

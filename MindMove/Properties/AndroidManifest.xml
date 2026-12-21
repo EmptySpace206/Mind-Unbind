@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionName="1.2.2" package="test2_com.minimalistapps.MindMove" android:installLocation="auto" android:versionCode="21002">
-	<application android:allowBackup="true" android:label="test2_Mind Unbind" android:supportsRtl="true" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher"></application>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionName="1.2.3.3" package="com.minimalistapps.MindMove" android:installLocation="auto" android:versionCode="22000">
+	<application android:allowBackup="true" android:label="Mind Unbind" android:supportsRtl="true" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher"></application>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<queries>
 		<intent>

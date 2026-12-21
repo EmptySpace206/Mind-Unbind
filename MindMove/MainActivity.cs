@@ -5,12 +5,9 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 #if LEADERBOARDS
-using Android.Gms.Auth.Api;
-using Android.Gms.Auth.Api.SignIn;
-using Android.Gms.Common;
-using Android.Gms.Common.Apis;
 using Android.Gms.Games;
 using Android.Gms.Tasks;
+using Android.Util;
 #endif
 using System.Xml.Serialization;
 using System.IO;
@@ -35,29 +32,19 @@ namespace MindMove
     )]
     public class MainActivity : Activity
 #if LEADERBOARDS
-        , IOnCompleteListener, IOnSuccessListener, IOnFailureListener
+        , IOnSuccessListener, IOnFailureListener
 #endif
     {
         public static MainActivity Current;
         public static Sound SoundEffects;
 
 #if LEADERBOARDS
-        // Google Play Games Services V1: clients require a GoogleSignInAccount.
-        // V1 is a temporary fallback for an existing integration, not a new title;
-        // Google has announced its API shutdown for June 2027.
-        // For V2, replace this sign-in flow with PlayGamesSdk/GamesSignInClient
-        // and obtain leaderboard clients from PlayGames without an account.
-        GoogleSignInAccount mAccount = null;
-
-        // Activity request codes should fit within the lower 16 bits.
-        const int cExplicitSignInResult = 9001;
         const int cShowLeaderboardResult = 9002;
         const string PlayGamesLogTag = "MindMove.PlayGames";
-        bool mSignInInProgress;
+        volatile bool mSignedIn;
+        bool mAuthenticationInProgress;
+        bool mInteractiveSignInRequested;
         bool mLeaderboardRequestInProgress;
-
-        // First use file.
-        const string PreviouslyLaunched = "PreviouslyLaunched.xml";
 #endif
 
         // For debugging (via telemetry) whether the game was loaded correctly.
@@ -85,21 +72,6 @@ namespace MindMove
 
             CCGameView gameView = (CCGameView)FindViewById(Resource.Id.GameView);
             gameView.ViewCreated += LoadGame;
-
-#if LEADERBOARDS
-            // Sign in
-            int priorLaunch = GetSavedIntWithDefaultValue(0, PreviouslyLaunched);
-            TraceSigningCertificate();
-            if (priorLaunch == 0)
-            {
-                SignInToGooglePlay();
-                SaveIntValue(1, PreviouslyLaunched);
-            }
-            else
-            {
-                AutoSignInToGooglePlay();
-            }
-#endif
         }
 
         bool ChildActivityActive = false;
@@ -115,12 +87,7 @@ namespace MindMove
             SetFullScreenImmersive();
             ChildActivityActive = false;
 #if LEADERBOARDS
-            // Google's client may already have cached the successful account
-            // when returning from its UI. Recover it without starting a new task.
-            if (mAccount == null && AutoSignInToGooglePlay())
-            {
-                mSignInInProgress = false;
-            }
+            CheckPlayGamesAuthentication();
 #endif
         }
 
@@ -175,133 +142,101 @@ namespace MindMove
         }
 
 #if LEADERBOARDS
-        bool AutoSignInToGooglePlay()
+        void CheckPlayGamesAuthentication()
         {
-            // Match the saved MainActivity: this only checks the cached account.
-            // Silent sign-in and interactive fallback belong to SignInToGooglePlay.
-            GoogleSignInAccount lastAccount = GoogleSignIn.GetLastSignedInAccount(this.ApplicationContext);
-            bool hasGamesPermission = lastAccount != null && GoogleSignIn.HasPermissions(lastAccount, GamesClass.ScopeGamesLite);
-            if (hasGamesPermission)
-            {
-                mAccount = lastAccount;
-                return true;
-            }
-
-            return false;
+            if (IsFinishing || IsDestroyed || mAuthenticationInProgress) { return; }
+            StartPlayGamesAuthentication(false);
         }
 
         public void SignInToGooglePlay()
         {
             RunOnUiThread(() =>
             {
-                if (IsFinishing || IsDestroyed) { return; }
-                if (IsSignedIn() || AutoSignInToGooglePlay())
+                if (IsFinishing || IsDestroyed || mSignedIn) { return; }
+                if (mAuthenticationInProgress)
                 {
+                    mInteractiveSignInRequested = true;
                     return;
                 }
-                if (mSignInInProgress)
-                {
-                    return;
-                }
-
-                mSignInInProgress = true;
-                try
-                {
-                    // Restore the old V1 sequence: silent attempt, then consent UI.
-                    GoogleSignIn.GetClient(this, GoogleSignInOptions.DefaultGamesSignIn)
-                        .SilentSignIn().AddOnCompleteListener(this);
-                }
-                catch (Exception exception)
-                {
-                    mSignInInProgress = false;
-                }
+                StartPlayGamesAuthentication(true);
             });
         }
 
-        void IOnCompleteListener.OnComplete(Android.Gms.Tasks.Task task)
+        void StartPlayGamesAuthentication(bool interactive)
         {
-            RunOnUiThread(() =>
+            mAuthenticationInProgress = true;
+            try
             {
-                if (IsFinishing || IsDestroyed) { return; }
-                if (task.IsSuccessful)
-                {
-                    mSignInInProgress = false;
-                    mAccount = task.Result as GoogleSignInAccount;
-                    return;
-                }
-
-                // The original callback opened the consent UI on ApiException.
-                // Never clear an account established by a successful result.
-                if (mAccount == null && task.Exception is ApiException)
-                {
-                    try
-                    {
-                        GoogleSignInClient client = GoogleSignIn.GetClient(this, GoogleSignInOptions.DefaultGamesSignIn);
-                        StartActivityForResult(client.SignInIntent, cExplicitSignInResult);
-                        return;
-                    }
-                    catch (Exception exception)
-                    {
-                    }
-                }
-                mSignInInProgress = false;
-            });
-        }
-
-        protected override void OnActivityResult(int requestCode, [GeneratedEnum] Result resultCode, Intent data)
-        {
-            // Log before filtering: an unexpected request code must not hide
-            // the callback and leave sign-in appearing permanently in progress.
-            base.OnActivityResult(requestCode, resultCode, data);
-
-            if (requestCode == cExplicitSignInResult)
+                var client = PlayGames.GetGamesSignInClient(this);
+                var task = interactive ? client.SignIn() : client.IsAuthenticated();
+                task.AddOnCompleteListener(new AuthenticationListener(this, interactive));
+            }
+            catch (Java.Lang.Exception exception)
             {
-                mSignInInProgress = false;
-                if (data == null)
-                {
-                    return;
-                }
-                // Match the saved handler: parse Google status even when Android
-                // reports Canceled, rather than discarding the failure details.
-                try
-                {
-                    GoogleSignInResult result = Auth.GoogleSignInApi.GetSignInResultFromIntent(data);
-                    if (result == null)
-                    {
-                        return;
-                    }
-                    if (result.IsSuccess && result.SignInAccount != null)
-                    {
-                        mAccount = result.SignInAccount;
-                    }
-                }
-                catch (Exception exception)
-                {
-                }
+                mAuthenticationInProgress = false;
+                mInteractiveSignInRequested = false;
+                Log.Error(PlayGamesLogTag, $"Unable to start Play Games authentication: {exception}");
             }
         }
 
-        public bool IsSignedIn() => mAccount != null;
+        void OnPlayGamesAuthenticationComplete(Android.Gms.Tasks.Task task, bool interactive)
+        {
+            mAuthenticationInProgress = false;
+            if (IsFinishing || IsDestroyed) { return; }
+            if (!task.IsSuccessful)
+            {
+                mSignedIn = false;
+                Log.Warn(PlayGamesLogTag, $"Play Games authentication failed: {task.Exception}");
+            }
+            else if (task.Result is AuthenticationResult result)
+            {
+                mSignedIn = result.IsAuthenticated;
+            }
+            else
+            {
+                mSignedIn = false;
+                Log.Error(PlayGamesLogTag, "Play Games returned an unexpected authentication result.");
+            }
+
+            bool retry = mInteractiveSignInRequested && !interactive && !mSignedIn;
+            mInteractiveSignInRequested = false;
+            if (retry) { StartPlayGamesAuthentication(true); }
+        }
+
+        sealed class AuthenticationListener : Java.Lang.Object, IOnCompleteListener
+        {
+            readonly MainActivity mActivity;
+            readonly bool mInteractive;
+
+            public AuthenticationListener(MainActivity activity, bool interactive)
+            {
+                mActivity = activity;
+                mInteractive = interactive;
+            }
+
+            public void OnComplete(Android.Gms.Tasks.Task task)
+            {
+                mActivity.RunOnUiThread(() => mActivity.OnPlayGamesAuthenticationComplete(task, mInteractive));
+            }
+        }
+
+        public bool IsSignedIn() => mSignedIn;
 
         public void ShowLeaderboard()
         {
             RunOnUiThread(() =>
             {
-                if (IsFinishing || IsDestroyed) { return; }
-                if (mAccount == null)
-                {
-                    return;
-                }
-                if (mLeaderboardRequestInProgress) { return; }
+                if (IsFinishing || IsDestroyed || !mSignedIn || mLeaderboardRequestInProgress) { return; }
                 mLeaderboardRequestInProgress = true;
                 try
                 {
-                    GamesClass.GetLeaderboardsClient(this, mAccount).GetAllLeaderboardsIntent()
+                    PlayGames.GetLeaderboardsClient(this).GetAllLeaderboardsIntent()
                         .AddOnSuccessListener(this).AddOnFailureListener(this);
                 }
-                catch (Exception exception)
+                catch (Java.Lang.Exception exception)
                 {
                     mLeaderboardRequestInProgress = false;
+                    Log.Error(PlayGamesLogTag, $"Unable to request leaderboards: {exception}");
                 }
             });
         }
@@ -318,9 +253,14 @@ namespace MindMove
                     {
                         StartActivityForResult(intent, cShowLeaderboardResult);
                     }
-                    catch (Exception exception)
+                    catch (Android.Content.ActivityNotFoundException exception)
                     {
+                        Log.Error(PlayGamesLogTag, $"Unable to show leaderboards: {exception}");
                     }
+                }
+                else
+                {
+                    Log.Error(PlayGamesLogTag, "Play Games returned an unexpected leaderboard intent.");
                 }
             });
         }
@@ -330,32 +270,8 @@ namespace MindMove
             RunOnUiThread(() =>
             {
                 mLeaderboardRequestInProgress = false;
+                Log.Error(PlayGamesLogTag, $"Unable to load leaderboards: {exception}");
             });
-        }
-
-        void TraceSigningCertificate()
-        {
-            try
-            {
-                System.Collections.Generic.IList<Android.Content.PM.Signature> signatures;
-                if (Build.VERSION.SdkInt >= BuildVersionCodes.P)
-                {
-                    signatures = PackageManager.GetPackageInfo(PackageName, PackageInfoFlags.SigningCertificates)
-                        .SigningInfo?.GetApkContentsSigners();
-                }
-                else
-                {
-                    signatures = PackageManager.GetPackageInfo(PackageName, PackageInfoFlags.Signatures).Signatures;
-                }
-                if (signatures == null) { return; }
-                foreach (var signature in signatures)
-                {
-                    byte[] hash = System.Security.Cryptography.SHA1.HashData(signature.ToByteArray());
-                }
-            }
-            catch (Exception exception)
-            {
-            }
         }
 #endif
 
@@ -401,11 +317,7 @@ namespace MindMove
         }
 
 #if LEADERBOARDS
-        bool CanSubmitScore()
-        {
-            if (mAccount != null) { return true; }
-            return false;
-        }
+        bool CanSubmitScore() => mSignedIn;
 
         void SubmitNumericLeaderboardScore(float score, string leaderboard, bool immediate)
         {
@@ -415,7 +327,7 @@ namespace MindMove
                 if (IsFinishing || IsDestroyed || !CanSubmitScore()) { return; }
                 try
                 {
-                    var client = GamesClass.GetLeaderboardsClient(this, mAccount);
+                    var client = PlayGames.GetLeaderboardsClient(this);
                     if (immediate)
                     {
                         client.SubmitScoreImmediate(leaderboard, scoreValue)
@@ -426,8 +338,9 @@ namespace MindMove
                         client.SubmitScore(leaderboard, scoreValue);
                     }
                 }
-                catch (Exception exception)
+                catch (Java.Lang.Exception exception)
                 {
+                    Log.Error(PlayGamesLogTag, $"Unable to submit score to {leaderboard}: {exception}");
                 }
             });
         }
@@ -443,6 +356,10 @@ namespace MindMove
 
             public void OnComplete(Android.Gms.Tasks.Task task)
             {
+                if (!task.IsSuccessful)
+                {
+                    Log.Warn(PlayGamesLogTag, $"{mOperation} failed: {task.Exception}");
+                }
             }
         }
 #endif
