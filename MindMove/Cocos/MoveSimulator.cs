@@ -267,7 +267,10 @@ namespace MindMove.Cocos
                 // Get the direction state for this tile, and record it
                 double absState;
                 double degrees;
-                history.GetDirectionState(out absState, out degrees, updateDistance: mUpdateDistance);
+                if (!history.GetDirectionState(out absState, out degrees, updateDistance: mUpdateDistance))
+                {
+                    return false;
+                }
 
                 double state = SharedParams.VirtualizeState(absState, ref mLastState, ref mLastState2, ref mLastStateVirt, ref mLatestRelativeAngle, useVirtualization: mUseVirtualization);
 

@@ -2741,15 +2741,14 @@ namespace MindMove.Cocos
 
             mIsFingerPausedOrLifted = false;
 
-            long nowTick = DateTime.UtcNow.Ticks;
-            mLastTouchMoveTicks = nowTick;
-            HandleTouchesMoved_Orig(touches[0].Location, nowTick);
+            mLastTouchMoveTicks = DateTime.UtcNow.Ticks;
+            HandleTouchesMoved_Orig(touches[0].Location);
 
             touchEvent.StopPropogation();
         }
 
         // The original touch move handler, which processed raw input from the finger.
-        private void HandleTouchesMoved_Orig(DrawPoint location, long nowTick)
+        private void HandleTouchesMoved_Orig(DrawPoint location)
         {
             bool skipGuideParamRecalc = true;
             if (mMovesRemaining == mMovesPerRound) { skipGuideParamRecalc = false; }
@@ -2776,7 +2775,7 @@ namespace MindMove.Cocos
                 {
                     prevLocation = location;
                 }
-                mHistory.Add(location, tick: nowTick);
+                mHistory.Add(location);
 
                 double distanceFromLast = UpdateMovementState();
 
@@ -3361,7 +3360,7 @@ namespace MindMove.Cocos
                     return 0;
                 }
 
-                double state = SharedParams.VirtualizeState(absState, ref mLastState, ref mLastState2, ref mLastStateVirt, ref mLatestRelativeAngle, useVirtualization:!mNoVirtualization);  
+                double state = SharedParams.VirtualizeState(absState, ref mLastState, ref mLastState2, ref mLastStateVirt, ref mLatestRelativeAngle, useVirtualization: !mNoVirtualization);
 
                 ret = distanceFromLast;
                 mHistory.ReduceAggregateDistance(mUpdateDistance, mUpdateDistance);

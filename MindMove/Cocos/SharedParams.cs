@@ -150,6 +150,15 @@ namespace MindMove.Cocos
             return Math.Min(deg2 - deg1, 360 + (deg1 - deg2));
         }
 
+        static double GetSignedRelativeAngle(double angle, double previousAngle)
+        {
+            // Shortest signed angles use [-180, 180); the 180-degree branch remains discontinuous.
+            double difference = angle - previousAngle;
+            if (difference >= 180) { difference -= BaseMoveWeights.CircularRange; }
+            else if (difference < -180) { difference += BaseMoveWeights.CircularRange; }
+            return difference;
+        }
+
         public static DrawColor GetRandomIdleGlitterColor(ThemeColors themeColors, Random random)
         {
             double weight = random.NextDouble();
@@ -185,44 +194,20 @@ namespace MindMove.Cocos
             double state;
             if (useVirtualization && lastState != StateNotInit && lastState2 != StateNotInit)
             {
-                double relativeAngle1 = SharedParams.GetRelativeAngle(absState, lastState);
-                double relativeAngle2 = SharedParams.GetRelativeAngle(absState, lastState2);
+                double relativeAngle1 = GetSignedRelativeAngle(absState, lastState);
+                double relativeAngle2 = GetSignedRelativeAngle(absState, lastState2);
+                double weight1 = Math.Abs(relativeAngle1);
+                double weight2 = Math.Abs(relativeAngle2);
 
-                bool clockwise;
-                double diff = Math.Abs(absState - lastState);
-                if ((diff < 180 && absState > lastState) || (diff >= 180 && absState < lastState))
-                {
-                    clockwise = true;
-                }
-                else
-                {
-                    clockwise = false;
-                }
-
-                double adjustedRelAngle = 0;
-                double weight1 = relativeAngle1 / 180.0;
-                double weight2 = relativeAngle2 / 180.0;
+                double virtualTurn = 0;
                 if (weight1 + weight2 > 0)
                 {
-                    // This is (relativeAngle1^2 + relativeAngle2^2) / (relativeAngle1 + relativeAngle2)
-                    // This is the 'contraharmonic mean' of the last 2 relative angles. 
-                    // It biases angles to be sharper, to correct for a natural bias against sharp angles.
-                    adjustedRelAngle = ((relativeAngle1 * weight1) + (relativeAngle2 * weight2)) / (weight1 + weight2);
+                    // Weight each signed turn by its magnitude to emphasize sharper turns.
+                    virtualTurn = (relativeAngle1 * weight1 + relativeAngle2 * weight2) / (weight1 + weight2);
                 }
 
-                double newAngleState;
-                if (clockwise)
-                {
-                    newAngleState = lastStateVirt + adjustedRelAngle;
-                    if (newAngleState > BaseMoveWeights.CircularRange) { newAngleState -= BaseMoveWeights.CircularRange; }
-                }
-                else
-                {
-                    newAngleState = lastStateVirt - adjustedRelAngle;
-                    if (newAngleState < 0) { newAngleState += BaseMoveWeights.CircularRange; }
-                }
-
-                //System.Diagnostics.Debug.WriteLine("Clockwise: " + clockwise + ", s0: " + angleState0 + ", s1: " + angleState1Abs + ", diff: " + (Math.Abs(angleState0 - angleState1Abs)));
+                double newAngleState = (lastStateVirt + virtualTurn) % BaseMoveWeights.CircularRange;
+                if (newAngleState < 0) { newAngleState += BaseMoveWeights.CircularRange; }
 
                 latestRelativeAngle = SharedParams.GetRelativeAngle(newAngleState, lastStateVirt);
                 state = newAngleState;
