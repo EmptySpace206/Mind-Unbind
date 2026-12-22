@@ -12,7 +12,7 @@ Will your mindful changes perform better than mindlessness?
 ------------
 Note that the game segments the continuous curve (like the drawings below) into a series of discrete 'moves', which MovePredictionEngine processes. 
 
-<img width="1075" height="1437" alt="ScoreIncrease1" src="https://github.com/user-attachments/assets/3d3f513f-4414-45ad-bf06-6eeb93f84d8c" />
+<img width="1073" height="1454" alt="ScoreIncrease1" src="https://github.com/user-attachments/assets/42543ea9-9d22-45c3-80f8-99bacd9ac9cc" />
 
 Scores range -100 to 100: from no variation (a straight line, or circle), to optimally varied shapes. A random, truly mindless scribbler - lacking both intent and habit - averages 0.
 
@@ -20,8 +20,8 @@ Human scores span a narrower range, roughly +- 20. Effortless 'random scribble' 
 
 While you endeavor to vary curves as best you can, your signature habits lurk in the background, challenging your efforts. Even matching randomness can be quite difficult!
 
-<img width="1078" height="712" alt="ScoreIncrease2" src="https://github.com/user-attachments/assets/14a78db2-5a4c-418c-9fe6-4d2d283524fb" />
-<img width="1078" height="712" alt="ScoreIncrease3" src="https://github.com/user-attachments/assets/d20418c7-fb4e-4ace-8af2-627a311db14a" />
+<img width="1073" height="724" alt="ScoreIncrease2" src="https://github.com/user-attachments/assets/6a79e964-75b0-44e8-aae2-dca2f2604947" />
+<img width="1073" height="724" alt="ScoreIncrease3" src="https://github.com/user-attachments/assets/b66edab6-7552-44d4-b37a-ad5e6a90aac6" />
 
 ------------
 <img width="3246" height="2301" alt="Examples2" src="https://github.com/user-attachments/assets/ab19cbb6-c01e-4504-b07c-aafc6c1bb745" />
