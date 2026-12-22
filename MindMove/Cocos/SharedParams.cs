@@ -202,8 +202,12 @@ namespace MindMove.Cocos
                 double virtualTurn = 0;
                 if (weight1 + weight2 > 0)
                 {
-                    // Weight each signed turn by its magnitude to emphasize sharper turns.
-                    virtualTurn = (relativeAngle1 * weight1 + relativeAngle2 * weight2) / (weight1 + weight2);
+                    // Average turn directions circularly so the +/-180-degree branch is continuous.
+                    double radians1 = relativeAngle1 * Math.PI / 180.0;
+                    double radians2 = relativeAngle2 * Math.PI / 180.0;
+                    double weightedX = weight1 * Math.Cos(radians1) + weight2 * Math.Cos(radians2);
+                    double weightedY = weight1 * Math.Sin(radians1) + weight2 * Math.Sin(radians2);
+                    virtualTurn = Math.Atan2(weightedY, weightedX) * 180.0 / Math.PI;
                 }
 
                 double newAngleState = (lastStateVirt + virtualTurn) % BaseMoveWeights.CircularRange;
