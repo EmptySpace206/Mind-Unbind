@@ -1,4 +1,105 @@
 <resources>
     <string name="app_name">MindTap</string>
     <string name="action_settings">Settings</string>
+    <string name="app_title">Mind Unbind</string>
+    <string name="help_title">Help</string>
+
+    <string name="rank_void_0">Seeker of Storms</string>
+    <string name="rank_void_1">Storm Braver</string>
+    <string name="rank_void_2">Void Survivor</string>
+    <string name="rank_void_3">Chaos Champ</string>
+    <string name="rank_void_4">Subduer of Storms</string>
+    <string name="rank_void_5">Silencer of the Abyss</string>
+    <string name="rank_basic_0">Seeker of Randomness</string>
+    <string name="rank_basic_1">Conscious Changer</string>
+    <string name="rank_basic_2">Randomizer</string>
+    <string name="rank_basic_3">Skilled Scribbler</string>
+    <string name="rank_basic_4">Dynamic Doodler</string>
+    <string name="rank_basic_5">Continual Changer</string>
+
+    <string name="storm_level_0">Void Looms</string>
+    <string name="storm_level_1">Stormy Edges</string>
+    <string name="storm_level_2">Entangled Streams</string>
+    <string name="storm_level_3">Chaos Blooms</string>
+    <string name="storm_level_4">Limits of Infinity</string>
+    <string name="target_angles_ring">Long Game</string>
+    <string name="long_continuity_series">Long Series</string>
+    <string name="stream_of_continuity">Shifting Seeds</string>
+    <string name="void_storm">Void Storm</string>
+    <string name="continuity_1">Stirring</string>
+    <string name="continuity_2">Unfurling</string>
+    <string name="continuity_3">Branching</string>
+    <string name="continuity_4">Flourishing</string>
+
+    <string name="play">Play</string>
+    <string name="save">Save</string>
+    <string name="sound">Sound</string>
+    <string name="sound_off">Sound off</string>
+    <string name="mind_stream">Mind Stream</string>
+    <string name="mind_unbind">Mind\nUnbind</string>
+    <string name="title_slogan">Will your mindful changes\nperform better\nthan mindlessness?</string>
+    <string name="scribbling_game_poem">~ Scribbling Game ~\n\nCandescent ribbons in ruby to teal hues\nstream and curl from here to the canvas -\n\na sprawl of loops, jitters, and lines\nstriving for the shape of randomness.\n\nThe hand flits in a dance of inner jolts,\na dragonfly-like maze of woven strokes;\n\nstill, this torrent moves along grooves\nand doodling funnels into form—\n\nthe bulbed curves, curly-ques in threes;\ncadence of long stripes, little squiggles;\n\nthe corners are barely trodden,\nan odd bias against diagonals—\n\nis scribbling then a slippery game,\nas signature shape continually flows?</string>
+
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="hidden">Hidden</string>
+    <string name="not_available">NA</string>
+    <string name="tap_to_start">Tap to Start</string>
+    <string name="best_score">Best: %1$s</string>
+    <string name="goal_score">\nGoal: %1$d</string>
+    <string name="draw_distance">Draw\nDistance</string>
+    <string name="snap_to_grid">Snap-to-Grid</string>
+    <string name="pure">Pure</string>
+    <string name="pure_colon">Pure:</string>
+    <string name="exit_tutorial">Exit\nTutorial</string>
+    <string name="play_tutorial">Play\nTutorial</string>
+    <string name="scoring_system">Scoring\nSystem</string>
+    <string name="show_last_draw">Show Last Draw</string>
+    <string name="no_habits">No Habits!</string>
+    <string name="no_changes">No Changes!</string>
+
+    <string name="grid_max_granularity">Grid: Max Granularity</string>
+    <string name="grid_dynamic_optimized">Grid: Dynamic Optimized</string>
+    <string name="replay_last_draw">Replay Last Draw</string>
+    <string name="show_grid_moves">Show Grid Moves</string>
+    <string name="hide_grid_moves">Hide Grid Moves</string>
+    <string name="similar_curves">        Similar Curves</string>
+    <string name="distinct_changes">       Distinct Changes</string>
+    <string name="last_mind_stream">      Last Mind Stream</string>
+    <string name="highlight_habits">Highlight Habits</string>
+    <string name="highlight_changes">Highlight Changes</string>
+
+    <string name="snap_grid_info">Normally, the game maps your continuous\ndrawing to a series of discrete “moves”.\n\nWith Snap-to-Grid, you make these\n“moves” directly, in full chunks.\n\nThe game is then: “Minimize directional\npatterns in your move sequence.”</string>
+    <string name="pure_mode_info">“Pure” mode disables an angle adjustment\nfeature that makes sharp angles easier.\n\nThis is a pure way to play, but more\ncare is needed to mix in sharper angles.</string>
+    <string name="mine_tip">\n\nAvoid drawing into boX’s.\nTouching the same boX twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
+    <string name="experiment_intro">Here you play short games, making\nit easier to see how scoring works.\n\n\nFirst draw a simple, repeating pattern.\nThen, gradually introduce complexity.\n\nObserve how variation effects\nline coloring, brightness, and your score.\n\n\nSee “Scoring System” for more info.</string>
+    <string name="experiment_feedback">Use “Show Last Draw” for feedback.\n\nThe graph shows change in curve angle,\nas both a color gradient, and waveform line.\nVariation in curve angle is the basis of scoring.</string>
+    <string name="storm_intro">The storm grows continually stronger\nStay focused on change amidst the chaos</string>
+    <string name="basic_intro">\n\n\nThis game is about drawing a continuous curve,\nwhile doing your best to change how it changes.\n\nThe obstacle is your own doodling habits.\nA score of 0 = parity with random scribbling;\na score greater than 0 = skillful variation.\n\n\n\nWe recommend to first vary your scribble\nin ways intuitive to you, then play the Tutorial.</string>
+    <string name="basic_first_score">Draw a continuously changing curve,\nminimizing patterns of change.</string>
+
+    <string name="continuity_play_series">Play a series of %1$d seeded games</string>
+    <string name="continuity_first_seeded">\n\nThe first is seeded randomly,</string>
+    <string name="continuity_next_seeded">\nthe next %1$d seeded by the prior game</string>
+    <string name="continuity_average">Avg: %1$s\nGame: %2$d/%3$d\n\n</string>
+    <string name="continuity_last_best">Last: %1$s\nBest: %2$s\n\n</string>
+    <string name="continuity_scores">Scores: \n%1$s  %2$s  %3$s\n\n</string>
+    <string name="continuity_best">Best: %1$s\n\n</string>
+    <string name="score_label">Score %1$s</string>
+    <string name="average_score_last_games">Avg score over last %1$d games: %2$s</string>
+
+    <string name="continuity_details">Your score is averaged over a %1$d game series.\n\nThe initial game is seeded randomly.\n\nThe next games retain the highest, or lowest,\nscoring %2$d moves from the prior game -\nwhichever was more prominent in absolute value.</string>
+    <string name="standard_details">Vary your free-form drawing in ways intuitive to you.\n\nDraw distance is %1$d grid units.\n\nBoX’s alter the draw space, changing each game.\nTouching the same boX twice ends the round.</string>
+    <string name="standard_time_limit">\nTime limit is %1$s seconds.</string>
+    <string name="void_storm_details">Scoring works same as standard Mind Stream.\nBoX’s spawn and decay at a constant rate, and\nspawn larger (up to 2x) as the game goes on.\n\nTouching an active boX gives -5 points.\n\nStorm levels give +10 bonus points per level.\nSpawn rate gets +30%%/lvl; game length +30/lvl.</string>
+    <string name="average_score">Average %1$s</string>
+    <string name="average_unlock">\nAverage %1$s\n(Unlock: %2$s)</string>
+    <string name="average_long_series">Average %1$s in a Long Series</string>
+    <string name="score_criterion">Score %1$s</string>
+    <string name="score_long_game">Score %1$s in a Long Game</string>
+    <string name="unlock_storm_level">\nUnlock Storm Level %1$d:  %2$s</string>
+    <string name="mode_score_requirement">: score %1$s</string>
+    <string name="grid_angles_info">\n\n\n\n\n\n\n\nAngles shown are what the scoring AI processes.\nEach angle is averaged over 1 grid unit of drawing.\n\n\n\nThe grid optimizes each game; fix it to the Max below.</string>
+
+    <string name="hitbox_details">Avoid drawing into boX’s.\nTouching the same boX twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
 </resources>

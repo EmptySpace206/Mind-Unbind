@@ -47,18 +47,18 @@ namespace MindMove.Cocos
         //
         // For rank titles
         //
-        public const string RankVoid_0 = "Seeker of Storms";
-        public const string RankVoid_1 = "Storm Braver";
-        public const string RankVoid_2 = "Void Survivor";
-        public const string RankVoid_3 = "Chaos Champ";
-        public const string RankVoid_4 = "Subduer of Storms";
-        public const string RankVoid_5 = "Silencer of the Abyss";
-        public const string RankBasic_0 = "Seeker of Randomness";
-        public const string RankBasic_1 = "Conscious Changer";
-        public const string RankBasic_2 = "Randomizer";
-        public const string RankBasic_3 = "Skilled Scribbler";
-        public const string RankBasic_4 = "Dynamic Doodler";
-        public const string RankBasic_5 = "Continual Changer";
+        public static string RankVoid_0 => AppStrings.RankVoid0;
+        public static string RankVoid_1 => AppStrings.RankVoid1;
+        public static string RankVoid_2 => AppStrings.RankVoid2;
+        public static string RankVoid_3 => AppStrings.RankVoid3;
+        public static string RankVoid_4 => AppStrings.RankVoid4;
+        public static string RankVoid_5 => AppStrings.RankVoid5;
+        public static string RankBasic_0 => AppStrings.RankBasic0;
+        public static string RankBasic_1 => AppStrings.RankBasic1;
+        public static string RankBasic_2 => AppStrings.RankBasic2;
+        public static string RankBasic_3 => AppStrings.RankBasic3;
+        public static string RankBasic_4 => AppStrings.RankBasic4;
+        public static string RankBasic_5 => AppStrings.RankBasic5;
 
         public const double BaseBestScore = -100;
 
@@ -73,8 +73,8 @@ namespace MindMove.Cocos
         public const double RankBasic_1Score = -8;
         public const double RankBasic_2Score = 0;
         public const double RankBasic_3Score = 8;
-        public const double RankBasic_4Score = 12;
-        public const double RankBasic_5Score = 20;
+        public const double RankBasic_4Score = 10;
+        public const double RankBasic_5Score = 14;
 
         public const double RoBMUnlockBaseScore = RankBasic_3Score;
         public const double StormLevel1Score = RankVoid_2Score;
@@ -84,28 +84,28 @@ namespace MindMove.Cocos
 
         public const double Continuity_1Score = 0;
         public const double Continuity_2Score = 4;
-        public const double Continuity_3Score = 6;
-        public const double Continuity_4Score = 10;
+        public const double Continuity_3Score = 5;
+        public const double Continuity_4Score = 7;
 
         public const double VoidStormUnlock = 0;
         public const double ContinuityUnlock = 10;
         public const double ContinuityLongSeriesUnlock = Continuity_2Score;
 
-        public const string StormLevel0 = "Void Looms";
-        public const string StormLevel1 = "Stormy Edges";
-        public const string StormLevel2 = "Entangled Streams";
-        public const string StormLevel3 = "Chaos Blooms";
-        public const string StormLevel4 = "Limits of Infinity";
+        public static string StormLevel0 => AppStrings.StormLevel0;
+        public static string StormLevel1 => AppStrings.StormLevel1;
+        public static string StormLevel2 => AppStrings.StormLevel2;
+        public static string StormLevel3 => AppStrings.StormLevel3;
+        public static string StormLevel4 => AppStrings.StormLevel4;
 
-        public const string TargetAnglesRing = "Long Game";
-        public const string LongContinuitySeries = "Long Series";
-        public const string StreamOfContinuity = "Shifting Seeds";
-        public const string VoidStorm = "Void Storm";
+        public static string TargetAnglesRing => AppStrings.TargetAnglesRing;
+        public static string LongContinuitySeries => AppStrings.LongContinuitySeries;
+        public static string StreamOfContinuity => AppStrings.StreamOfContinuity;
+        public static string VoidStorm => AppStrings.VoidStorm;
 
-        public const string Continuity1 = "Stirring";
-        public const string Continuity2 = "Unfurling";
-        public const string Continuity3 = "Branching";
-        public const string Continuity4 = "Flourishing";
+        public static string Continuity1 => AppStrings.Continuity1;
+        public static string Continuity2 => AppStrings.Continuity2;
+        public static string Continuity3 => AppStrings.Continuity3;
+        public static string Continuity4 => AppStrings.Continuity4;
 
         public const string StandardBestScore = "BasicHighestScoreV1.xml";
         public const string BestTargetAnglesScore = "BestTargetAnglesScore.xml";

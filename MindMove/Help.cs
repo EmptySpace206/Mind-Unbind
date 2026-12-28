@@ -8,7 +8,7 @@ using Android.Widget;
 namespace MindMove
 {
     [Activity(
-        Label = "Help"
+        Label = "@string/help_title"
     )]
     public class Help : Activity
     {

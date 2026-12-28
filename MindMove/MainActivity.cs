@@ -25,7 +25,7 @@ using System;
 namespace MindMove
 {
     [Activity(
-        Label = "Mind Unbind",
+        Label = "@string/app_title",
         MainLauncher = true,
         ScreenOrientation = ScreenOrientation.Portrait,
         Immersive = true

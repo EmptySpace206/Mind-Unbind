@@ -10,7 +10,7 @@ namespace MindMove.Cocos
 {
     class TitleScene : CCScene
     {
-        public static string SingleGameMode = "Mind Stream";
+        public static string SingleGameMode => AppStrings.Get(Resource.String.mind_stream);
 
         CCLayer mLayer;
 
@@ -176,7 +176,7 @@ namespace MindMove.Cocos
             string voidStorm = SharedParams.VoidStorm;
             if (!SharedParams.IsUnlockedVoidStorm)
             {
-                voidStorm += ": score " + SharedParams.VoidStormUnlock;
+                voidStorm += AppStrings.Format(Resource.String.mode_score_requirement, SharedParams.VoidStormUnlock);
                 mNumLockedModes++;
             }
             cModes.Add(voidStorm);
@@ -184,7 +184,7 @@ namespace MindMove.Cocos
             string streamOfCont = SharedParams.StreamOfContinuity;
             if (!SharedParams.IsUnlockedContinuity)
             {
-                streamOfCont += ": score " + SharedParams.ContinuityUnlock;
+                streamOfCont += AppStrings.Format(Resource.String.mode_score_requirement, SharedParams.ContinuityUnlock);
                 mNumLockedModes++;
             }
             cModes.Add(streamOfCont);
@@ -291,7 +291,7 @@ namespace MindMove.Cocos
             mLayer.AddChild(mPlayBackgroundCircle);
             mPlayBackgroundCircle.DrawSolidCircle(mPulseButtonPlayCenter, badgeRadius / 2.222f, mBrightBackground);
 
-            mPlayText = new DrawLabel("Play", "Arial", TitleSize*1.8f);
+            mPlayText = new DrawLabel(AppStrings.Get(Resource.String.play), "Arial", TitleSize*1.8f);
             mPlayText.PositionX = mPulseButtonPlayCenter.X;
             mPlayText.PositionY = mPulseButtonPlayCenter.Y;
             mPlayText.HorizontalAlignment = CCTextAlignment.Center;
@@ -299,7 +299,7 @@ namespace MindMove.Cocos
             mLayer.AddChild(mPlayText);
 
             // Slogan message
-            string message = "Will your mindful changes\nperform better\nthan mindlessness?";
+            string message = AppStrings.Get(Resource.String.title_slogan);
 
             if (mMessageText != null) { mLayer.RemoveChild(mMessageText); mMessageText = null; }
             mMessageText = new DrawLabel(message, "Arial", InstructionSize*0.98f);
@@ -343,14 +343,14 @@ namespace MindMove.Cocos
                 mSoundLabel = null;
             }
 
-            string text = "Sound";
+            string text = AppStrings.Get(Resource.String.sound);
             float widthOffset = 0.965f;
             if (mSoundVersion == Sound.SoundEffectsOnly)
             {
             }
             else if (mSoundVersion == Sound.SoundOff)
             {
-                text += " off";
+                text = AppStrings.Get(Resource.String.sound_off);
             }
 
             mSoundLabel = new DrawLabel(text, "Arial", InstructionSize*0.9f);
@@ -635,31 +635,8 @@ namespace MindMove.Cocos
 
         string GetPoemText(out float fontSize)
         {
-            string text = "~ Scribbling Game ~\n";
-
+            string text = AppStrings.Get(Resource.String.scribbling_game_poem);
             fontSize = InstructionSize;
-
-            text += "\nCandescent ribbons in ruby to teal hues";
-            text += "\nstream and curl from here to the canvas -";
-
-            text += "\n\na sprawl of loops, jitters, and lines";
-            text += "\nstriving for the shape of randomness.";
-
-            text += "\n\nThe hand flits in a dance of inner jolts,";
-            text += "\na dragonfly-like maze of woven strokes;";
-
-            text += "\n\nstill, this torrent moves along grooves";
-            text += "\nand doodling funnels into form—";
-
-            text += "\n\nthe bulbed curves, curly-ques in threes;";
-            text += "\ncadence of long stripes, little squiggles;";
-
-            text += "\n\nthe corners are barely trodden,";
-            text += "\nan odd bias against diagonals—";
-
-            text += "\n\nis scribbling then a slippery game,";
-            text += "\nas signature shape continually flows?";
-
             return text;
         }
 
@@ -700,7 +677,7 @@ namespace MindMove.Cocos
         {
             if (show) 
             { 
-                mTitleText.Text = "Mind\nUnbind";
+                mTitleText.Text = AppStrings.Get(Resource.String.mind_unbind);
                 mTitleBackgroundCircle.Visible = true;
             }
             else 
@@ -809,7 +786,7 @@ namespace MindMove.Cocos
                 mLayer.AddChild(button3);
 
                 DrawPoint ptSave = new DrawPoint(mLayer.ContentSize.Width * 0.5f, pt3.Y);
-                DrawLabel saveColorText = new DrawLabel("Save", "Arial", InstructionSize);
+                DrawLabel saveColorText = new DrawLabel(AppStrings.Get(Resource.String.save), "Arial", InstructionSize);
                 saveColorText.Color = mThemeColors.TextColor1;
                 saveColorText.PositionX = ptSave.X;
                 saveColorText.PositionY = ptSave.Y;
@@ -821,7 +798,7 @@ namespace MindMove.Cocos
                 if (ThemeColors.GetNumCustomThemes() >= 1)
                 {
                     DrawPoint ptSave2 = new DrawPoint(mLayer.ContentSize.Width * 0.8f, pt3.Y);
-                    DrawLabel save2ColorText = new DrawLabel("Save", "Arial", InstructionSize);
+                    DrawLabel save2ColorText = new DrawLabel(AppStrings.Get(Resource.String.save), "Arial", InstructionSize);
                     save2ColorText.Color = mThemeColors.TextColor1;
                     save2ColorText.PositionX = ptSave2.X;
                     save2ColorText.PositionY = ptSave2.Y;

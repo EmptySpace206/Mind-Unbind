@@ -1212,25 +1212,15 @@ namespace MindMove.Cocos
 
             if (mPlayMode == PlayMode.Standard)
             {
-                if (!mLongGameEnabled)
-                {
-                    mGameModeLabel.Text = "Off";
-                }
-                else
-                {
-                    mGameModeLabel.Text = "On";
-                }
+                mGameModeLabel.Text = mLongGameEnabled
+                    ? AppStrings.Get(Resource.String.on)
+                    : AppStrings.Get(Resource.String.off);
             }
             if (mPlayMode == PlayMode.Continuity)
             {
-                if (!mLongContinuitySeries)
-                {
-                    mGameModeLabel.Text = "Off";
-                }
-                else
-                {
-                    mGameModeLabel.Text = "On";
-                }
+                mGameModeLabel.Text = mLongContinuitySeries
+                    ? AppStrings.Get(Resource.String.on)
+                    : AppStrings.Get(Resource.String.off);
             }
             else if (mPlayMode == PlayMode.VoidStormV2)
             {
@@ -1280,22 +1270,11 @@ namespace MindMove.Cocos
 
                 if (!mNoVirtualization)
                 {
-                    text += "Normally, the game maps your continuous";
-                    text += "\ndrawing to a series of discrete 'moves'.";
-
-                    text += "\n\nWith Snap-to-Grid, you make these";
-                    text += "\n'moves' directly, in full chunks.";
-
-                    text += "\n\nThe game is then: \"Minimize directional";
-                    text += "\npatterns in your move sequence.\"";
+                    text += AppStrings.Get(Resource.String.snap_grid_info);
                 }
                 else
                 {
-                    text =  "'Pure' mode disables an angle adjustment";
-                    text += "\nfeature that makes sharp angles easier.";
-
-                    text += "\n\nThis is a pure way to play, but more";
-                    text += "\ncare is needed to mix in sharper angles.";
+                    text = AppStrings.Get(Resource.String.pure_mode_info);
                 }
 
                 mShowGridSnapMessage = false;
@@ -1306,28 +1285,34 @@ namespace MindMove.Cocos
 
                 headerAtTop = true;
 
-                text += "\n\nAvoid drawing into boX's.";
-                text += "\nTouching the same boX twice ends the game.";
-                text += "\n\nInstead, draw into the empty space,";
-                text += "\nminimizing repetitive patterns.";
+                text += AppStrings.Get(Resource.String.hitbox_details);
             }
             else if (mPlayMode == PlayMode.Continuity)
             {
                 if (mFirstPlay)
                 {
                     headerSizeMult = 1f;
-                    text += "Play a series of " + mContinuityGamesCount + " seeded games";
-                    text += "\n\nThe first is seeded randomly,";
-                    text += "\nthe next " + (mContinuityGamesCount - 1) + " seeded by the prior game";
+                    text += AppStrings.Format(Resource.String.continuity_play_series, mContinuityGamesCount);
+                    text += AppStrings.Get(Resource.String.continuity_first_seeded);
+                    text += AppStrings.Format(Resource.String.continuity_next_seeded, mContinuityGamesCount - 1);
                 }
 
                 DrawExtraInfoLabel(
-                    info: "Avg: " + Math.Round(mContinuitySeriesScores.Count > 0 ? mContinuitySeriesScores.Average() * 100.0 : 0, 1) + "\nGame: " + (mIsContinuityStarted ? (mContinuitySeriesScores.Count + 1) : 1) + "/" + mContinuityGamesCount + "\n\n",
+                    info: AppStrings.Format(Resource.String.continuity_average,
+                        Math.Round(mContinuitySeriesScores.Count > 0 ? mContinuitySeriesScores.Average() * 100.0 : 0, 1),
+                        mIsContinuityStarted ? (mContinuitySeriesScores.Count + 1) : 1,
+                        mContinuityGamesCount),
                     sizeMult1: 1f);
                 if (!IsInContinuitySeries())
                 {
+                    string last = mFirstPlay
+                        ? AppStrings.Format(Resource.String.continuity_best,
+                            Math.Round(mLongContinuitySeries ? mContinuityLongSeriesBestScore : mContinuitySeriesBestScore, 1))
+                        : AppStrings.Format(Resource.String.continuity_last_best,
+                            Math.Round(mContinuityLastSeriesScore * 100.0, 1),
+                            Math.Round(mLongContinuitySeries ? mContinuityLongSeriesBestScore : mContinuitySeriesBestScore, 1));
                     DrawExtraInfoLabel(
-                        info2: (mFirstPlay ? "" : "Last: " + Math.Round(mContinuityLastSeriesScore * 100.0, 1)) + "\nBest: " + Math.Round(mLongContinuitySeries ? mContinuityLongSeriesBestScore : mContinuitySeriesBestScore, 1) + "\n\n",
+                        info2: last,
                         sizeMult2: 1f);
                 }
                 else if (mContinuitySeriesScores.Count > 0)
@@ -1335,10 +1320,10 @@ namespace MindMove.Cocos
                     try
                     {
                         DrawExtraInfoLabel(
-                            info2: "Scores: \n" + Math.Round((mContinuitySeriesScores.Count > 0 ? mContinuitySeriesScores[0] : 0) * 100.0, 1) + "  " +
-                            Math.Round((mContinuitySeriesScores.Count > 1 ? mContinuitySeriesScores[1] : 0) * 100.0, 1) + "  " +
-                            Math.Round((mContinuitySeriesScores.Count > 2 ? mContinuitySeriesScores[2] : 0) * 100.0, 1)
-                            + "\n\n",
+                            info2: AppStrings.Format(Resource.String.continuity_scores,
+                                Math.Round((mContinuitySeriesScores.Count > 0 ? mContinuitySeriesScores[0] : 0) * 100.0, 1),
+                                Math.Round((mContinuitySeriesScores.Count > 1 ? mContinuitySeriesScores[1] : 0) * 100.0, 1),
+                                Math.Round((mContinuitySeriesScores.Count > 2 ? mContinuitySeriesScores[2] : 0) * 100.0, 1)),
                             sizeMult2: 1f);
                     } catch { }
                 }
@@ -1349,24 +1334,13 @@ namespace MindMove.Cocos
                 {
                     atMiddle = true;
 
-                    text += "Here you play short games, making";
-                    text += "\nit easier to see how scoring works.";
-
-                    text += "\n\n\nFirst draw a simple, repeating pattern.";
-                    text += "\nThen, gradually introduce complexity.";
-                    
-                    text += "\n\nObserve how variation effects\nline coloring, brightness, and your score.";
-
-                    text += "\n\n\nSee 'Scoring System' for more info.";
+                    text += AppStrings.Get(Resource.String.experiment_intro);
                 }
                 else
                 {
                     headerSizeMult = 0.95f;
                     headerAtBottom = true;
-                    text += "Use 'Show Last Draw' for feedback.";
-                    text += "\n\nThe graph shows change in curve angle,";
-                    text += "\nas both a color gradient, and waveform line.";
-                    text += "\nVariation in curve angle is the basis of scoring.";
+                    text += AppStrings.Get(Resource.String.experiment_feedback);
                 }
             }
             else if (mNumberOfFinishedPlaysThisSession == 0)
@@ -1375,8 +1349,7 @@ namespace MindMove.Cocos
                 {
                     if (mFirstPlay)
                     {
-                        text += "The storm grows continually stronger";
-                        text += "\nStay focused on change amidst the chaos";
+                        text += AppStrings.Get(Resource.String.storm_intro);
                     }
                 }
                 else // Basic game
@@ -1388,19 +1361,11 @@ namespace MindMove.Cocos
                             headerSizeMult = 0.933f;
                             atMiddle = true;
 
-                            text += "\n\n\nThis game is about drawing a continuous curve,";
-                            text += "\nwhile doing your best to change how it changes.";
-
-                            text += "\n\nThe obstacle is your own doodling habits.";
-                            text += "\nA score of 0 = parity with random scribbling;";
-                            text += "\na score greater than 0 = skillful variation.";
-
-                            text += "\n\n\n\nWe recommend to first vary your scribble";
-                            text += "\nin ways intuitive to you, then play the Tutorial.";
+                            text += AppStrings.Get(Resource.String.basic_intro);
                         }
                         else
                         {
-                            text += "Draw a continuously changing curve,\nminimizing patterns of change.";
+                            text += AppStrings.Get(Resource.String.basic_first_score);
                         }
                     }
                 }
@@ -1469,18 +1434,18 @@ namespace MindMove.Cocos
                     {
                         badgeRank = 3;
                         rankText += SharedParams.Continuity2 + ": ";
-                        rankText += "Tap to Start";
+                        rankText += AppStrings.Get(Resource.String.tap_to_start);
                     }
                     else if (mContinuitySeriesBestScore >= SharedParams.Continuity_1Score)
                     {
                         badgeRank = 2;
                         rankText += SharedParams.Continuity1 + ": ";
-                        rankText += "Tap to Start";
+                        rankText += AppStrings.Get(Resource.String.tap_to_start);
                     }
                 }
                 else if (mPlayMode == PlayMode.Standard)
                 {
-                    bestAndNextText = "Best: " + Math.Round(mLongGameEnabled ? mBestLongGameScore : mBestScore, 1);
+                    bestAndNextText = AppStrings.Format(Resource.String.best_score, Math.Round(mLongGameEnabled ? mBestLongGameScore : mBestScore, 1));
                     if (mBestLongGameScore >= SharedParams.RankBasic_5Score)
                     {
                         rankText = SharedParams.RankBasic_5;
@@ -1508,20 +1473,20 @@ namespace MindMove.Cocos
                     else if (mBestScore >= SharedParams.RankBasic_1Score)
                     {
                         rankText = SharedParams.RankBasic_1;
-                        bestAndNextText += "\nGoal: " + 100;
+                        bestAndNextText += AppStrings.Format(Resource.String.goal_score, 100);
                         rankFontMult = 1.08f;
                         badgeRank = 1;
                     }
                     else
                     {
                         rankText = SharedParams.RankBasic_0;
-                        bestAndNextText += "\nGoal: " + 100;
+                        bestAndNextText += AppStrings.Format(Resource.String.goal_score, 100);
                         rankFontMult = 1.0f;
                     }
                 }
                 else if (mPlayMode == PlayMode.VoidStormV2)
                 {
-                    bestAndNextText = "Best: " + Math.Round(mVoidStormBestScore, 1);
+                    bestAndNextText = AppStrings.Format(Resource.String.best_score, Math.Round(mVoidStormBestScore, 1));
                     if (mVoidStormBestScore >= SharedParams.RankVoid_5Score)
                     {
                         rankText = SharedParams.RankVoid_5;
@@ -1642,7 +1607,7 @@ namespace MindMove.Cocos
 
             if (!mReachedTutorialFinishScore)
             {
-                DrawLabel time = new DrawLabel("Draw\nDistance", "Arial", ScoreFontSize * 0.5f, CCLabelFormat.SystemFont);
+                DrawLabel time = new DrawLabel(AppStrings.Get(Resource.String.draw_distance), "Arial", ScoreFontSize * 0.5f, CCLabelFormat.SystemFont);
                 time.Color = new CCColor3B(ThemeColors.AdjustColorsForMultipler(0.8, mThemeColors.TextColor2));
                 time.PositionX = mScoreCircleTop.X - (ScoreCircleRadius * 1.5f);
                 time.PositionY = mScoreCircleTop.Y + (ScoreCircleRadius * 0.933f);
@@ -1685,24 +1650,22 @@ namespace MindMove.Cocos
                 mSnapGridButton.HorizontalAlignment = CCTextAlignment.Center;
                 mLayer.AddChild(mSnapGridButton);
 
-                string text = "Snap-to-Grid\n";
-                if (mSnapGridMode) { text += "On"; }
-                else { text += "Off"; }
+                string text = AppStrings.Get(Resource.String.snap_to_grid) + "\n";
+                text += mSnapGridMode ? AppStrings.Get(Resource.String.on) : AppStrings.Get(Resource.String.off);
                 mSnapGridButton.Text = text;
             }
             if (mSnapGridMode)
             {
                 double colorMult = !mNoVirtualization ? 0.8 : 1.2;
-                mPureModeButton = new DrawLabel("Pure", "Arial", MediumFontSize*0.9f, CCLabelFormat.SystemFont);
+                mPureModeButton = new DrawLabel(AppStrings.Get(Resource.String.pure), "Arial", MediumFontSize*0.9f, CCLabelFormat.SystemFont);
                 mPureModeButton.Color = new CCColor3B(ThemeColors.AdjustColorsForMultipler(colorMult, mThemeColors.TextColor1));
                 mPureModeButton.PositionX = mLayer.ContentSize.Width * 0.0833f;
                 mPureModeButton.PositionY = mDrawAreaBounds.MinY * 0.1f;
                 mPureModeButton.HorizontalAlignment = CCTextAlignment.Center;
                 mLayer.AddChild(mPureModeButton);
 
-                string text = "Pure:";
-                if (mNoVirtualization) { text += "On"; }
-                else { text += "Off"; }
+                string text = AppStrings.Get(Resource.String.pure_colon);
+                text += mNoVirtualization ? AppStrings.Get(Resource.String.on) : AppStrings.Get(Resource.String.off);
                 mPureModeButton.Text = text;
             }
 
@@ -1726,9 +1689,9 @@ namespace MindMove.Cocos
 
                 if (mExperimentMode)
                 {
-                    mExperimentModeToggle.Text = "Exit\nTutorial";
+                    mExperimentModeToggle.Text = AppStrings.Get(Resource.String.exit_tutorial);
 
-                    DrawLabel scoreSys = new DrawLabel("Scoring\nSystem", "Arial", MediumFontSize*1.1f, CCLabelFormat.SystemFont);
+                    DrawLabel scoreSys = new DrawLabel(AppStrings.Get(Resource.String.scoring_system), "Arial", MediumFontSize*1.1f, CCLabelFormat.SystemFont);
                     scoreSys.Color = new CCColor3B(ThemeColors.AdjustColorsForMultipler(1.2, mThemeColors.TextColor1));
                     scoreSys.PositionX = mLayer.ContentSize.Width * 0.25f;
                     scoreSys.PositionY = mLayer.ContentSize.Height * 0.9f;
@@ -1737,7 +1700,7 @@ namespace MindMove.Cocos
                 }
                 else
                 {
-                    mExperimentModeToggle.Text = "Play\nTutorial";
+                    mExperimentModeToggle.Text = AppStrings.Get(Resource.String.play_tutorial);
                 }
             }
         }
@@ -1755,7 +1718,7 @@ namespace MindMove.Cocos
                 string score = "";
                 if (mLastGameUnfinished)
                 {
-                    score = "NA";
+                    score = AppStrings.Get(Resource.String.not_available);
                 }
                 else
                 {
@@ -1797,7 +1760,7 @@ namespace MindMove.Cocos
             }
             else if (mScoreFeedbackHidden)
             {
-                mScoreLabel.Text = "Hidden";
+                mScoreLabel.Text = AppStrings.Get(Resource.String.hidden);
             }
             else
             {
@@ -1815,7 +1778,7 @@ namespace MindMove.Cocos
             }
         }
 
-        const string ShowLastDraw = "Show Last Draw";
+        string ShowLastDraw => AppStrings.Get(Resource.String.show_last_draw);
         void DrawControlLabel()
         {
             if (mControlLabel != null)
@@ -1950,25 +1913,19 @@ namespace MindMove.Cocos
 
             if (mPlayMode == PlayMode.Continuity)
             {
-                detailsText += "Your score is averaged over a " + mContinuityGamesCount + " game series.";
-
-                detailsText += "\n\nThe initial game is seeded randomly.";
-                detailsText += "\n\nThe next games retain the highest, or lowest,";
-                detailsText += "\nscoring " + mSeededMovesContinuity + " moves from the prior game -";
-                detailsText += "\nwhichever was more prominent in absolute value.";
+                detailsText += AppStrings.Format(Resource.String.continuity_details, mContinuityGamesCount, mSeededMovesContinuity);
 
                 rank1Text = SharedParams.Continuity1;
-                rank1TextCriteria = "Average " + SharedParams.Continuity_1Score;
+                rank1TextCriteria = AppStrings.Format(Resource.String.average_score, SharedParams.Continuity_1Score);
 
                 rank2Text = SharedParams.Continuity2;
-                rank2TextCriteria = "\nAverage " + SharedParams.Continuity_2Score;
-                rank2TextCriteria += "\n(Unlock: " + SharedParams.LongContinuitySeries + ")";
+                rank2TextCriteria = AppStrings.Format(Resource.String.average_unlock, SharedParams.Continuity_2Score, SharedParams.LongContinuitySeries);
 
                 rank3Text = SharedParams.Continuity3;
-                rank3TextCriteria = "Average " + SharedParams.Continuity_3Score + " in a Long Series";
+                rank3TextCriteria = AppStrings.Format(Resource.String.average_long_series, SharedParams.Continuity_3Score);
 
                 rank4Text = SharedParams.Continuity4;
-                rank4TextCriteria = "Average " + SharedParams.Continuity_4Score + " in a Long Series";
+                rank4TextCriteria = AppStrings.Format(Resource.String.average_long_series, SharedParams.Continuity_4Score);
 
                 textSizeMult = 0.95f;
                 yOffsetDetails = 0.02f;
@@ -1978,16 +1935,12 @@ namespace MindMove.Cocos
             }
             if (mPlayMode == PlayMode.Standard)
             {
-                detailsText = "Vary your free-form drawing in ways intuitive to you.";
-
-                detailsText += "\n\nDraw distance is " + mMovesPerRound + " grid units.";
+                detailsText = AppStrings.Format(Resource.String.standard_details, mMovesPerRound);
                 if (!mExperimentMode)
                 {
-                    detailsText += "\nTime limit is " + Math.Round((mMovesPerRound * (mLongGameEnabled ? MSPerMoveTimeLimitLongGame : MSPerMoveTimeLimit)) / 1000, 0) + " seconds.";
+                    detailsText += AppStrings.Format(Resource.String.standard_time_limit,
+                        Math.Round((mMovesPerRound * (mLongGameEnabled ? MSPerMoveTimeLimitLongGame : MSPerMoveTimeLimit)) / 1000, 0));
                 }
-
-                detailsText += "\n\nBoX's alter the draw space, changing each game.";
-                detailsText += "\nTouching the same boX twice ends the round.";
 
                 yOffset = MediumFontSize * 5f;
                 yOffsetDetails = -0.025f;
@@ -1995,33 +1948,25 @@ namespace MindMove.Cocos
                 textSizeMult = 0.95f;
 
                 rank1Text = SharedParams.RankBasic_1;
-                rank1TextCriteria = "Score " + SharedParams.RankBasic_1Score;
+                rank1TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankBasic_1Score);
 
                 rank2Text = SharedParams.RankBasic_2;
-                rank2TextCriteria = "Score " + SharedParams.RankBasic_2Score;
+                rank2TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankBasic_2Score);
 
                 rank3Text = SharedParams.RankBasic_3;
-                rank3TextCriteria = "\nScore " + SharedParams.RankBasic_3Score;
-                rank3TextCriteria += "\n(Unlock: " + SharedParams.TargetAnglesRing + ")";
+                rank3TextCriteria = AppStrings.Format(Resource.String.average_unlock, SharedParams.RankBasic_3Score, SharedParams.TargetAnglesRing);
 
                 rank4Text = SharedParams.RankBasic_4;
-                rank4TextCriteria = "Score " + SharedParams.RankBasic_4Score + " in a Long Game";
+                rank4TextCriteria = AppStrings.Format(Resource.String.score_long_game, SharedParams.RankBasic_4Score);
 
                 rank5Text = SharedParams.RankBasic_5;
-                rank5TextCriteria = "Score " + SharedParams.RankBasic_5Score + " in a Long Game";
+                rank5TextCriteria = AppStrings.Format(Resource.String.score_long_game, SharedParams.RankBasic_5Score);
 
                 ranksCount = 5;
             }
             else if (mPlayMode == PlayMode.VoidStormV2)
             {
-                detailsText += "Scoring works same as standard Mind Stream.";
-                detailsText += "\nBoX's spawn and decay at a constant rate, and";
-                detailsText += "\nspawn larger (up to 2x) as the game goes on.";
-
-                detailsText += "\n\nTouching an active boX gives -5 points.";
-
-                detailsText += "\n\nStorm levels give +10 bonus points per level.";
-                detailsText += "\nSpawn rate gets +30%\\lvl; game length +30\\lvl.";
+                detailsText += AppStrings.Get(Resource.String.void_storm_details);
 
                 yOffset = MediumFontSize * 6f;
                 yOffsetDetails = 0f;
@@ -2029,20 +1974,20 @@ namespace MindMove.Cocos
                 textSizeMult = 0.95f;
 
                 rank1Text = SharedParams.RankVoid_2;
-                rank1TextCriteria = "\nScore " + SharedParams.RankVoid_2Score;
-                rank1TextCriteria += "\nUnlock Storm Level 1:  " + SharedParams.StormLevel1;
+                rank1TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_2Score)
+                    + AppStrings.Format(Resource.String.unlock_storm_level, 1, SharedParams.StormLevel1);
 
                 rank2Text = SharedParams.RankVoid_3;
-                rank2TextCriteria = "\nScore " + SharedParams.RankVoid_3Score;
-                rank2TextCriteria += "\nUnlock Storm Level 2:  " + SharedParams.StormLevel2;
+                rank2TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_3Score)
+                    + AppStrings.Format(Resource.String.unlock_storm_level, 2, SharedParams.StormLevel2);
 
                 rank3Text = SharedParams.RankVoid_4;
-                rank3TextCriteria = "\nScore " + SharedParams.RankVoid_4Score;
-                rank3TextCriteria += "\nUnlock Storm Level 3:  " + SharedParams.StormLevel3;
+                rank3TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_4Score)
+                    + AppStrings.Format(Resource.String.unlock_storm_level, 3, SharedParams.StormLevel3);
 
                 rank4Text = SharedParams.RankVoid_5;
-                rank4TextCriteria = "\nScore " + SharedParams.RankVoid_5Score;
-                rank4TextCriteria += "\nUnlock Storm Level 4+:  " + SharedParams.StormLevel4;
+                rank4TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_5Score)
+                    + AppStrings.Format(Resource.String.unlock_storm_level, 4, SharedParams.StormLevel4);
 
                 ranksCount = 4;
             }
@@ -2209,7 +2154,9 @@ namespace MindMove.Cocos
 
                 if (mConseqGamesScoring100Plus > 0)
                 {
-                    conseq100PlusAvg.Text = "Avg score over last " + mConseqGamesScoring100Plus + " games: " + Math.Round((mSumScoresPositive / mConseqGamesScoring100Plus), 1);
+                    conseq100PlusAvg.Text = AppStrings.Format(Resource.String.average_score_last_games,
+                        mConseqGamesScoring100Plus,
+                        Math.Round((mSumScoresPositive / mConseqGamesScoring100Plus), 1));
                 }
             }
         }
@@ -2361,10 +2308,7 @@ namespace MindMove.Cocos
             }
 
             DrawHeaderText(
-                "\n\n\n\n\n\n\n\nAngles shown are what the scoring AI processes." +
-                "\nEach angle is averaged over 1 grid unit of drawing." +
-
-                "\n\n\n\nThe grid optimizes each game; fix it to the Max below.",
+                AppStrings.Get(Resource.String.grid_angles_info),
                 mThemeColors.Text,
                 sizeMult: 0.8f,
                 atBottom: true);
@@ -2591,16 +2535,16 @@ namespace MindMove.Cocos
                 }
             }
 
-            const string fixGridSize = "Grid: Max Granularity";
-            const string dynamicGridSize = "Grid: Dynamic Optimized";
-            const string replayLastDraw = "Replay Last Draw";
-            const string showAIAngles = "Show Grid Moves";
-            const string hideAIAngles = "Hide Grid Moves";
-            const string mostRepetitive = "        Similar Curves";
-            const string mostVaried = "       Distinct Changes";
-            const string mymind = "      Last Mind Stream";
-            const string highlightHabits = "Highlight Habits";
-            const string highlightChanges = "Highlight Changes";
+            string fixGridSize = AppStrings.Get(Resource.String.grid_max_granularity);
+            string dynamicGridSize = AppStrings.Get(Resource.String.grid_dynamic_optimized);
+            string replayLastDraw = AppStrings.Get(Resource.String.replay_last_draw);
+            string showAIAngles = AppStrings.Get(Resource.String.show_grid_moves);
+            string hideAIAngles = AppStrings.Get(Resource.String.hide_grid_moves);
+            string mostRepetitive = AppStrings.Get(Resource.String.similar_curves);
+            string mostVaried = AppStrings.Get(Resource.String.distinct_changes);
+            string mymind = AppStrings.Get(Resource.String.last_mind_stream);
+            string highlightHabits = AppStrings.Get(Resource.String.highlight_habits);
+            string highlightChanges = AppStrings.Get(Resource.String.highlight_changes);
             if (mShowingSpecialDetails && mExtraInfoLabel2 != null && mExtraInfoLabel2.Parent == mLayer &&
                 location.X > mDrawAreaBounds.MaxX * 0.6f && location.Y > mDrawAreaBounds.MaxY - LargeFontSize && location.Y < mDrawAreaBounds.MaxY + LargeFontSize * 2)
             {
@@ -2680,7 +2624,7 @@ namespace MindMove.Cocos
                         ClearAllLines();
                         if (!HighlightHabits())
                         {
-                            DrawExtraInfoLabel("No Habits!", sizeMult1:1.1f);
+                            DrawExtraInfoLabel(AppStrings.Get(Resource.String.no_habits), sizeMult1:1.1f);
                         }
                         else
                         {
@@ -2696,7 +2640,7 @@ namespace MindMove.Cocos
                         ClearAllLines();
                         if (!HighlightHabits(true))
                         {
-                            DrawExtraInfoLabel("No Changes!", sizeMult1: 1.1f);
+                            DrawExtraInfoLabel(AppStrings.Get(Resource.String.no_changes), sizeMult1: 1.1f);
                         }
                         else
                         {
