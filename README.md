@@ -10,7 +10,7 @@ The score indicates how the player's efforts at variation overcame repetitive te
 Will your mindful changes perform better than mindlessness? 
 
 ------------
-Note that the game segments the continuous curve (like the drawings below) into a series of discrete 'moves', which MovePredictionEngine processes. 
+The game segments the continuous curve into a series of discrete 'moves' and scores the series by how much it varied over time. 
 
 <img width="3251" height="4424" alt="ScoreIncrease1" src="https://github.com/user-attachments/assets/03f4764a-eecf-40c1-81e7-5b485ad7eddb" />
 
@@ -24,7 +24,9 @@ While you endeavor to vary curves as best you can, your signature habits lurk in
 <img width="3243" height="2196" alt="ScoreIncrease3" src="https://github.com/user-attachments/assets/29dcb53c-dc06-42ca-8b07-c1bdedaac8f5" />
 
 ------------
-<img width="3246" height="2301" alt="Examples2" src="https://github.com/user-attachments/assets/ab19cbb6-c01e-4504-b07c-aafc6c1bb745" />
+Basic game loop, illustrating a 300 move game.
+<img width="3294" height="2612" alt="GameLoop" src="https://github.com/user-attachments/assets/94e39a4f-ba21-4fbd-ad78-f0939c857669" />
+
 
 
 
