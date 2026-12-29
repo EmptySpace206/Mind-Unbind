@@ -1,5 +1,6 @@
-This is the source for the game Mind Unbind. You may expand upon this game, or use concepts or code for other purposes. 
+This is the source for the game Mind Unbind. You may expand upon this game, or use concepts or code for other purposes. The core scoring engine is in MovePredictionEngine.py. 
 
+------------
 Mind Unbind is an abstract, free-form drawing game. 
 The goal is to draw a continuous curve, varying its directional flow, changing how it changes.
 
@@ -24,7 +25,7 @@ While you endeavor to vary curves as best you can, your signature habits lurk in
 <img width="3243" height="2196" alt="ScoreIncrease3" src="https://github.com/user-attachments/assets/29dcb53c-dc06-42ca-8b07-c1bdedaac8f5" />
 
 ------------
-Basic game loop, illustrating a 300 move game.
+Basic game loop of a 300 move game.
 <img width="3294" height="2612" alt="GameLoop" src="https://github.com/user-attachments/assets/94e39a4f-ba21-4fbd-ad78-f0939c857669" />
 
 
