@@ -28,6 +28,8 @@ While you endeavor to vary curves as best you can, your signature habits lurk in
 Basic game loop of a 300 move game.
 <img width="3294" height="2612" alt="GameLoop" src="https://github.com/user-attachments/assets/94e39a4f-ba21-4fbd-ad78-f0939c857669" />
 
+The Shifting Seeds mode. Play a series of games, average the score. The first is seeded randomly, then each is seeded by the prior game -- either the most prominent pattern, or the most contrasting change. 
+<img width="3294" height="2612" alt="GameSeries" src="https://github.com/user-attachments/assets/e1149bf8-bbff-4425-a518-d635602b9429" />
 
 
 
