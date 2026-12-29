@@ -1954,7 +1954,7 @@ namespace MindMove.Cocos
                 rank2TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankBasic_2Score);
 
                 rank3Text = SharedParams.RankBasic_3;
-                rank3TextCriteria = AppStrings.Format(Resource.String.average_unlock, SharedParams.RankBasic_3Score, SharedParams.TargetAnglesRing);
+                rank3TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankBasic_3Score, SharedParams.TargetAnglesRing);
 
                 rank4Text = SharedParams.RankBasic_4;
                 rank4TextCriteria = AppStrings.Format(Resource.String.score_long_game, SharedParams.RankBasic_4Score);
@@ -1974,19 +1974,19 @@ namespace MindMove.Cocos
                 textSizeMult = 0.95f;
 
                 rank1Text = SharedParams.RankVoid_2;
-                rank1TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_2Score)
+                rank1TextCriteria = "\n" + AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_2Score)
                     + AppStrings.Format(Resource.String.unlock_storm_level, 1, SharedParams.StormLevel1);
 
                 rank2Text = SharedParams.RankVoid_3;
-                rank2TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_3Score)
+                rank2TextCriteria = "\n" + AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_3Score)
                     + AppStrings.Format(Resource.String.unlock_storm_level, 2, SharedParams.StormLevel2);
 
                 rank3Text = SharedParams.RankVoid_4;
-                rank3TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_4Score)
+                rank3TextCriteria = "\n" + AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_4Score)
                     + AppStrings.Format(Resource.String.unlock_storm_level, 3, SharedParams.StormLevel3);
 
                 rank4Text = SharedParams.RankVoid_5;
-                rank4TextCriteria = AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_5Score)
+                rank4TextCriteria = "\n" + AppStrings.Format(Resource.String.score_criterion, SharedParams.RankVoid_5Score)
                     + AppStrings.Format(Resource.String.unlock_storm_level, 4, SharedParams.StormLevel4);
 
                 ranksCount = 4;
