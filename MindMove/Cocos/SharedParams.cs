@@ -88,7 +88,7 @@ namespace MindMove.Cocos
         public const double Continuity_4Score = 7;
 
         public const double VoidStormUnlock = 0;
-        public const double ContinuityUnlock = 10;
+        public const double ContinuityUnlock = 8;
         public const double ContinuityLongSeriesUnlock = Continuity_2Score;
 
         public static string StormLevel0 => AppStrings.StormLevel0;
