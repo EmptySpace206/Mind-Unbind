@@ -1,6 +1,6 @@
 This is the source for the game Mind Unbind. You may expand upon this game, or use concepts or code for other purposes. The core scoring engine is in MovePredictionEngine.py. 
 
-The game can be downloaded from the Play Store at https://play.google.com/store/apps/details?id=com.minimalistapps.MindMove&utm_source=na_Med, or from the APK attached here. 
+The game can be downloaded from the Play Store at https://play.google.com/store/apps/details?id=com.minimalistapps.MindMove, or from the APK attached here. 
 
 ------------
 Mind Unbind is an abstract, free-form drawing game. 
