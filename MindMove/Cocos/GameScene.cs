@@ -1855,7 +1855,7 @@ namespace MindMove.Cocos
 
                 mExtraInfoLabel = new DrawLabel(info, "Arial", MediumFontSize * sizeMult1, CCLabelFormat.SystemFont);
                 mExtraInfoLabel.Color = clickable ? new CCColor3B(color) : new CCColor3B(ThemeColors.AdjustColorsForMultipler(1.1, color));
-                mExtraInfoLabel.PositionX = 0.15f * mDrawAreaBounds.MaxX;
+                mExtraInfoLabel.PositionX = 0.20f * mDrawAreaBounds.MaxX;
                 mExtraInfoLabel.PositionY = mDrawAreaBounds.MaxY + (25 * mSF);
                 mExtraInfoLabel.HorizontalAlignment = CCTextAlignment.Center;
                 mLayer.AddChild(mExtraInfoLabel);
@@ -2628,7 +2628,7 @@ namespace MindMove.Cocos
                         }
                         else
                         {
-                            DrawExtraInfoLabel(mostRepetitive, sizeMult1:1.0f, textColor:ThemeColors.GetColorForTargetLuminance(mThemeColors.DistinctColorA, 0.8));
+                            DrawExtraInfoLabel(mostRepetitive, sizeMult1:0.9f, textColor:ThemeColors.GetColorForTargetLuminance(mThemeColors.DistinctColorA, 0.8));
                         }
 
                         mControlLabel.Text = highlightChanges;
@@ -2644,7 +2644,7 @@ namespace MindMove.Cocos
                         }
                         else
                         {
-                            DrawExtraInfoLabel(mostVaried, sizeMult1:1.0f, textColor:ThemeColors.GetColorForTargetLuminance(ThemeColors.InvertColor(mThemeColors.DistinctColorA), 0.8));
+                            DrawExtraInfoLabel(mostVaried, sizeMult1:0.9f, textColor:ThemeColors.GetColorForTargetLuminance(ThemeColors.InvertColor(mThemeColors.DistinctColorA), 0.8));
                         }
                         mControlLabel.Text = replayLastDraw;
                     }

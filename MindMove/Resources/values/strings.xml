@@ -63,8 +63,8 @@
     <string name="replay_last_draw">Replay Last Draw</string>
     <string name="show_grid_moves">Show Grid Moves</string>
     <string name="hide_grid_moves">Hide Grid Moves</string>
-    <string name="similar_curves">        Similar Curves</string>
-    <string name="distinct_changes">       Distinct Changes</string>
+    <string name="similar_curves">Prominent Pattern</string>
+    <string name="distinct_changes">Contrasting Change</string>
     <string name="last_mind_stream">      Last Mind Stream</string>
     <string name="highlight_habits">Highlight Habits</string>
     <string name="highlight_changes">Highlight Changes</string>
