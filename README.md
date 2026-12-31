@@ -17,7 +17,7 @@ The game segments the continuous curve into a series of discrete 'moves' and sco
 
 <img width="3251" height="4424" alt="ScoreIncrease1" src="https://github.com/user-attachments/assets/03f4764a-eecf-40c1-81e7-5b485ad7eddb" />
 
-Scores range -100 to 100: from no variation (a straight line, or circle), to optimally varied shapes. A random, truly mindless scribbler - lacking both intent and habit - averages 0.
+Scores range -100 to 100: from no variation (a straight line, or circle), to optimally contrasting shapes. A random, truly mindless scribbler - which has no intent to change, but also no habits of motion - averages 0.
 
 Human scores span a narrower range, roughly -25 to +15. Effortful play typically reaches -25; yet surpassing +15 is rare, as subtle doodling defaults inevitably creep into our scribbling.
 
