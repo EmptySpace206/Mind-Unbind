@@ -3,10 +3,44 @@ using CocosSharp;
 
 namespace MindMove.Cocos
 {
+    // Layer configuration shared by all layered GlitterDots
+    public static class GlitterDotLayers
+    {
+        const int DefaultLayerCount = 9;
+
+        // Combined alpha shared between the layers (60 per layer with 9 layers)
+        const int TotalAlpha = 540;
+
+        // Fraction of the dot radius used by each layer, largest first
+        public static float[] RadiusFactors { get; private set; } = CreateRadiusFactors(DefaultLayerCount);
+
+        // Per-layer alpha, higher when there are fewer layers
+        public static byte Alpha => (byte)Math.Min(byte.MaxValue, TotalAlpha / RadiusFactors.Length);
+
+        public static void Init(int layerCount)
+        {
+            RadiusFactors = CreateRadiusFactors(layerCount);
+        }
+
+        static float[] CreateRadiusFactors(int layerCount)
+        {
+            if (layerCount < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(layerCount), layerCount, "At least one layer is required.");
+            }
+
+            float[] factors = new float[layerCount];
+            for (int i = 0; i < layerCount; i++)
+            {
+                factors[i] = (float)(layerCount - i) / layerCount;
+            }
+
+            return factors;
+        }
+    }
+
     public class GlitterDot
     {
-        static readonly float[] LayeredRadiusFactors = { 1.0f, 0.888f, 0.777f, 0.666f, 0.555f, 0.444f, 0.333f, 0.222f, 0.111f };
-
         DrawNode node;
 
         readonly DrawPoint pt;
@@ -23,10 +57,6 @@ namespace MindMove.Cocos
 
         readonly double MinColorMult = 0.667;
         readonly double MaxColorMult = 1.333;
-
-        // All nine additive layers overlap at the center. Keep per-layer alpha low
-        // to retain the theme hue instead of saturating the core to white.
-        const byte Alpha = 64;
 
         readonly bool layered;
 
@@ -137,7 +167,7 @@ namespace MindMove.Cocos
                         if (layered)
                         {
                             // Slightly reduce additive intensity.
-                            minColor.A = Alpha;
+                            minColor.A = GlitterDotLayers.Alpha;
                         }
                         node.DrawSolidCircle(pt, radius * radiusMult * (float)MinColorMult, minColor, layered ? CCBlendMode.Additive : CCBlendMode.Alpha);
                         if (node.Parent != layer)
@@ -178,11 +208,12 @@ namespace MindMove.Cocos
                         {
                             // We set an alpha and draw multiple dots to get a layered brightness effect.
                             // Further reduce additive intensity to avoid over-whitening at the core.
-                            adjColor.A = Alpha;
+                            adjColor.A = GlitterDotLayers.Alpha;
                             float baseRadius = radius * radiusMult * (float)colorMult;
-                            for (int i = 0; i < LayeredRadiusFactors.Length; i++)
+                            float[] radiusFactors = GlitterDotLayers.RadiusFactors;
+                            for (int i = 0; i < radiusFactors.Length; i++)
                             {
-                                node.DrawSolidCircle(pt1, baseRadius * LayeredRadiusFactors[i], adjColor, CCBlendMode.Additive);
+                                node.DrawSolidCircle(pt1, baseRadius * radiusFactors[i], adjColor, CCBlendMode.Additive);
                             }
                         }
                         else

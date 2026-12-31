@@ -19,6 +19,8 @@ namespace MindMove.Cocos
         {
             GameView = gameView;
 
+            GlitterDotLayers.Init(6);
+
             TitleScene scene = new TitleScene(GameView);
             GameView.RunWithScene(scene);
         }
