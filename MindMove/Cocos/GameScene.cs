@@ -1478,14 +1478,12 @@ namespace MindMove.Cocos
                     else if (mBestScore >= SharedParams.RankBasic_1Score)
                     {
                         rankText = SharedParams.RankBasic_1;
-                        bestAndNextText += AppStrings.Format(Resource.String.goal_score, 100);
                         rankFontMult = 1.08f;
                         badgeRank = 1;
                     }
                     else
                     {
                         rankText = SharedParams.RankBasic_0;
-                        bestAndNextText += AppStrings.Format(Resource.String.goal_score, 100);
                         rankFontMult = 1.0f;
                     }
                 }

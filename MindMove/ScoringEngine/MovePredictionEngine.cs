@@ -14,7 +14,7 @@ using System.Linq;
 ///     2. Scores match intuition about what move sequences are "varied" vs. "repetitive" (and to what extent).
 ///        This is achieved by starting with intuitive structures, that are then processed with streamlined calculations.
 ///        Ideally, a simple instruction like "vary your drawing" is sufficient to play, and attain high scores. 
-///     3. Possible scores are within a range, symmetrical around 'random movement', which scores in the middle of the range.   
+///     3. Scores range from -100 to 100, with random movement scoring 0.   
 ///     4. Fast performance enables real-time scoring and feedback. 
 /// 
 /// Summary of how it works:
@@ -39,9 +39,9 @@ using System.Linq;
 ///         - Score the new Move by how close it was to the predicted. 
 ///           Update positive, and negative, score sums used for final scoring.
 ///         
-///     - Calculate the final score so it's between 0 and 200:
-///         100 * ((posSum < negSum) ? (posSum / negSum) : 2 - (negSum / posSum)).
-///       Note: When posSum == negSum, score = 100. Random moves average this. 
+///     - Calculate the final score so it's between -100 and 100:
+///         100 * ((posSum < negSum) ? ((posSum / negSum) - 1) : 1 - (negSum / posSum)).
+///       Note: When posSum == negSum, score = 0. Random moves average this. 
 ///       
 /// Notes
 /// - An emergent property is that varying change in relative angle, between moves, is the key to high scores.
@@ -61,8 +61,8 @@ namespace MindMove
         // The model is limited to 30 states is for performance reasons, as it's O(n^2). This is the one of two significant heuristics in this algorithm.
         //
         // Scoring tests for StateCount=30, vs. StateCount=60, over 1000 randomized 300-move games. 
-        // - 30-State: Mean score = 100.17, StdDev = 7.13
-        // - 60-State: Mean score = 100.25, StdDev = 7.13
+        // - 30-State: Mean score = 0.17, StdDev = 7.13
+        // - 60-State: Mean score = 0.25, StdDev = 7.13
         // - Mean difference: 1.037, StdDev = 0.778. 95% CI upper-bound = 2.56 (note scores fit a normal distribution)
         //
         // Testing 30-state vs. 120-state, over 100 randomized 300-move games: Mean difference = 1.191, StdDev = 0.87. 95% upper-bound CI = 2.9.
@@ -242,14 +242,17 @@ namespace MindMove
                 negSum += neg;
             }
 
-            double finalScore;
-            if (posSum < negSum) { finalScore = posSum / negSum; }
-            else { finalScore = 2 - (negSum / posSum); }
-            return finalScore * 100; // Range is 0 to 200. Scores are symmetrical around 100 (where posSum = negSum). 
+            double finalScore = 0;
+            if (posSum > 0 || negSum > 0)
+            {
+                if (posSum < negSum) { finalScore = (posSum / negSum) - 1; }
+                else { finalScore = 1 - (negSum / posSum); }
+            }
+            return finalScore * 100; // Scale from -1..1 to -100..100, centered at 0.
         }
 
         // Test function that simulates a 'game' of moveCount random moves, and returns the final score.
-        // The score average converges to 100 over multiple 'games'. 
+        // The score average converges to 0 over multiple 'games'. 
         public static double Test_ScoreRandomMoves(int moveCount = 300)
         {
             Random rnd = new Random();
