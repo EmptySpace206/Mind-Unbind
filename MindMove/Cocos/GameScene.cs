@@ -75,6 +75,8 @@ namespace MindMove.Cocos
         DrawLabel mControlLabel = null;
         DrawLabel mExtraInfoLabel = null;
         DrawLabel mExtraInfoLabel2 = null;
+        DrawLabel mRoundStatusLabel = null;
+        DrawLabel mRoundStatusHiddenInfoLabel = null;
 
         DrawNode mGuide;
         DrawNode mGuideRing;
@@ -98,6 +100,7 @@ namespace MindMove.Cocos
         int mNumberOfFinishedPlaysThisSession = 0;
 
         bool mEndRoundEarly = false;
+        bool mHitActiveBox = false;
 
         readonly MineManager mMineManager;
         const int StandardMineRespawnMoves = 30;
@@ -415,7 +418,9 @@ namespace MindMove.Cocos
             mHasLastGuidePoint = false;
 
             mRetainedDrawHistory?.Dispose();
+            ClearRoundStatus();
             mLayer.RemoveAllChildren();
+            mHitActiveBox = false;
 
             if (mPlayMode == PlayMode.Continuity)
             {
@@ -1833,7 +1838,40 @@ namespace MindMove.Cocos
             }
         }
 
-        void DrawExtraInfoLabel(string info = null, string info2 = null, float sizeMult1 = 0.9f, float sizeMult2 = 0.9f, bool clickable = false, DrawColor? textColor = null)
+        const float DefaultExtraInfoSizeMult = 0.9f;
+
+        void DrawRoundStatus(int resourceId)
+        {
+            ClearRoundStatus();
+            if (mExtraInfoLabel != null && mExtraInfoLabel.Parent == mLayer && mExtraInfoLabel.Visible)
+            {
+                mRoundStatusHiddenInfoLabel = mExtraInfoLabel;
+                mRoundStatusHiddenInfoLabel.Visible = false;
+            }
+
+            mRoundStatusLabel = new DrawLabel(AppStrings.Get(resourceId), "Arial", MediumFontSize * DefaultExtraInfoSizeMult * 1.44f, CCLabelFormat.SystemFont);
+            mRoundStatusLabel.Color = new CCColor3B(ThemeColors.AdjustColorsForMultipler(1.1, mThemeColors.TextColor1));
+            mRoundStatusLabel.PositionX = 0.20f * mDrawAreaBounds.MaxX;
+            mRoundStatusLabel.PositionY = mDrawAreaBounds.MaxY + (25 * mSF);
+            mRoundStatusLabel.HorizontalAlignment = CCTextAlignment.Center;
+            mLayer.AddChild(mRoundStatusLabel);
+        }
+
+        void ClearRoundStatus()
+        {
+            if (mRoundStatusLabel != null)
+            {
+                mLayer.RemoveChild(mRoundStatusLabel);
+                mRoundStatusLabel = null;
+            }
+            if (mRoundStatusHiddenInfoLabel != null)
+            {
+                mRoundStatusHiddenInfoLabel.Visible = true;
+                mRoundStatusHiddenInfoLabel = null;
+            }
+        }
+
+        void DrawExtraInfoLabel(string info = null, string info2 = null, float sizeMult1 = DefaultExtraInfoSizeMult, float sizeMult2 = DefaultExtraInfoSizeMult, bool clickable = false, DrawColor? textColor = null)
         {
             DrawColor color;
             if (textColor != null)
@@ -2321,6 +2359,8 @@ namespace MindMove.Cocos
 
             DrawPoint location = touches[0].Location;
 
+            if (mMovesPerRound == mMovesRemaining) { ClearRoundStatus(); }
+
             if (mMovesPerRound != mMovesRemaining)
             {
                 // We are currently drawing
@@ -2345,6 +2385,11 @@ namespace MindMove.Cocos
                         if (mEndRoundEarly)
                         {
                             mConseqEndRoundEarlyDueToMines++;
+                            if (mMovesRemaining > 0)
+                            {
+                                mHitActiveBox = true;
+                                DrawRoundStatus(Resource.String.avoid_boxes);
+                            }
                         }
                     }
                 }
@@ -2711,7 +2756,12 @@ namespace MindMove.Cocos
                 else
                 {
                     mEndRoundEarly = hit;
-                    if (mEndRoundEarly) { mConseqEndRoundEarlyDueToMines++; }
+                    if (mEndRoundEarly)
+                    {
+                        mConseqEndRoundEarlyDueToMines++;
+                        mHitActiveBox = true;
+                        DrawRoundStatus(Resource.String.avoid_boxes);
+                    }
                 }
 
                 DrawPoint prevLocation;
@@ -2754,6 +2804,7 @@ namespace MindMove.Cocos
 
                 if (mMovesRemaining == 0)
                 {
+                    DrawRoundStatus(Resource.String.round_complete);
                     if (mFinalScore >= 0)
                     {
                         MainActivity.SoundEffects.RoundCompleteWin();
@@ -2881,7 +2932,9 @@ namespace MindMove.Cocos
                 mIsContinuityStarted = false;
             }
 
+            bool showBoxWarning = mHitActiveBox && mMovesRemaining > 0;
             StartNewRound();
+            if (showBoxWarning) { DrawRoundStatus(Resource.String.avoid_boxes); }
         }
 
         void InitGlitter(DrawPoint location)

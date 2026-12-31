@@ -66,14 +66,16 @@
     <string name="similar_curves">Prominent Pattern</string>
     <string name="distinct_changes">Contrasting Change</string>
     <string name="last_mind_stream">      Last Mind Stream</string>
+    <string name="round_complete">Complete!</string>
+    <string name="avoid_boxes">Avoid X\'s</string>
     <string name="highlight_habits">Highlight Habits</string>
     <string name="highlight_changes">Highlight Changes</string>
 
     <string name="snap_grid_info">Normally, the game maps your continuous\ndrawing to a series of discrete “moves”.\n\nWith Snap-to-Grid, you make these\n“moves” directly, in full chunks.\n\nThe game is then: “Minimize directional\npatterns in your move sequence.”</string>
     <string name="pure_mode_info">“Pure” mode disables an angle adjustment\nfeature that makes sharp angles easier.\n\nThis is a pure way to play, but more\ncare is needed to mix in sharper angles.</string>
-    <string name="mine_tip">\n\nAvoid drawing into boX’s.\nTouching the same boX twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
+    <string name="mine_tip">\n\nAvoid drawing into X’s.\nTouching the same X twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
     <string name="experiment_intro">Here you play short games, making\nit easier to see how scoring works.\n\n\nFirst draw a simple, repeating pattern.\nThen, gradually introduce complexity.\n\nObserve how variation effects\nline coloring, brightness, and your score.\n\n\nSee “Scoring System” for more info.</string>
-    <string name="experiment_feedback">Use “Show Last Draw” for feedback.\n\nThe graph shows change in curve angle,\nas both a color gradient, and waveform line.\nVariation in curve angle is the basis of scoring.</string>
+    <string name="experiment_feedback">Use “Show Last Draw” for feedback.\n\nThe graph shows change in draw angle,\nas both a color gradient, and waveform line.\n\nHigher scoring drawings have\nmore varied angle change patterns.</string>
     <string name="storm_intro">The storm grows continually stronger\nStay focused on change amidst the chaos</string>
     <string name="basic_intro">\n\n\nThis game is about drawing a continuous curve,\nwhile doing your best to change how it changes.\n\nThe obstacle is your own doodling habits.\nA score of 0 = parity with random scribbling;\na score greater than 0 = skillful variation.\n\n\n\nWe recommend to first vary your scribble\nin ways intuitive to you, then play the Tutorial.</string>
     <string name="basic_first_score">Draw a continuously changing curve,\nminimizing patterns of change.</string>
@@ -89,9 +91,9 @@
     <string name="average_score_last_games">Avg score over last %1$d games: %2$s</string>
 
     <string name="continuity_details">Your score is averaged over a %1$d game series.\n\nThe initial game is seeded randomly.\n\nThe next games retain the highest, or lowest,\nscoring %2$d moves from the prior game -\nwhichever was more prominent in absolute value.</string>
-    <string name="standard_details">Vary your free-form drawing in ways intuitive to you.\n\nDraw distance is %1$d grid units.\n\nBoX’s alter the draw space, changing each game.\nTouching the same boX twice ends the round.</string>
+    <string name="standard_details">Vary your free-form drawing in ways intuitive to you.\n\nDraw distance is %1$d grid units.\n\nX’s alter the draw space, changing each game.\nTouching the same X twice ends the round.</string>
     <string name="standard_time_limit">\nTime limit is %1$s seconds.</string>
-    <string name="void_storm_details">Scoring works same as standard Mind Stream.\nBoX’s spawn and decay at a constant rate, and\nspawn larger (up to 2x) as the game goes on.\n\nTouching an active boX gives -5 points.\n\nStorm levels give +10 bonus points per level.\nSpawn rate gets +30%%/lvl; game length +30/lvl.</string>
+    <string name="void_storm_details">Scoring works same as standard Mind Stream.\nX’s spawn and decay at a constant rate, and\nspawn larger (up to 2x) as the game goes on.\n\nTouching an active X gives -5 points.\n\nStorm levels give +10 bonus points per level.\nSpawn rate gets +30%%/lvl; game length +30/lvl.</string>
     <string name="average_score">Average %1$s</string>
     <string name="average_unlock">\nAverage %1$s\n(Unlock: %2$s)</string>
     <string name="average_long_series">Average %1$s in a Long Series</string>
@@ -101,5 +103,5 @@
     <string name="mode_score_requirement">: score %1$s</string>
     <string name="grid_angles_info">\n\n\n\n\n\n\n\nAngles shown are what the scoring AI processes.\nEach angle is averaged over 1 grid unit of drawing.\n\n\n\nThe grid optimizes each game; fix it to the Max below.</string>
 
-    <string name="hitbox_details">Avoid drawing into boX’s.\nTouching the same boX twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
+    <string name="hitbox_details">Avoid drawing into X’s.\nTouching the same X twice ends the game.\n\nInstead, draw into the empty space,\nminimizing repetitive patterns.</string>
 </resources>

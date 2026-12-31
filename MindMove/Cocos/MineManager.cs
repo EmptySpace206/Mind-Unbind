@@ -248,28 +248,29 @@ namespace MindMove.Cocos
                 lineCap: CCLineCap.Butt);
 
             float width = radius * 0.111f;
+            DrawColor outlineColor = ThemeColors.ReduceColorForMultiplierCheap(0.75, color);
             mMines[index].DrawLine(
                 from: new DrawPoint(mMineCenters[index].X - radius, mMineCenters[index].Y+radius),
                 to: new DrawPoint(mMineCenters[index].X + radius, mMineCenters[index].Y+radius),
-                color: color,
+                color: outlineColor,
                 lineWidth: width,
                 lineCap: CCLineCap.Round);
             mMines[index].DrawLine(
                 from: new DrawPoint(mMineCenters[index].X - radius, mMineCenters[index].Y - radius),
                 to: new DrawPoint(mMineCenters[index].X + radius, mMineCenters[index].Y - radius),
-                color: color,
+                color: outlineColor,
                 lineWidth: width,
                 lineCap: CCLineCap.Round);
             mMines[index].DrawLine(
                 from: new DrawPoint(mMineCenters[index].X - radius, mMineCenters[index].Y - radius),
                 to: new DrawPoint(mMineCenters[index].X - radius, mMineCenters[index].Y + radius),
-                color: color,
+                color: outlineColor,
                 lineWidth: width,
                 lineCap: CCLineCap.Round);
             mMines[index].DrawLine(
                 from: new DrawPoint(mMineCenters[index].X + radius, mMineCenters[index].Y - radius),
                 to: new DrawPoint(mMineCenters[index].X + radius, mMineCenters[index].Y + radius),
-                color: color,
+                color: outlineColor,
                 lineWidth: width,
                 lineCap: CCLineCap.Round);
 
