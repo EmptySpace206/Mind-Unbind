@@ -36,8 +36,8 @@
                 android:text=
 "\nDrawing is free-form.
 \nThe goal is to draw a continuous curve, varying its directional flow, changing how it changes. 
-\n\nScores range -100 to 100: from no variation (a straight line, or circle), to optimally varied shapes.
-A random, truly mindless scribbler - lacking both intent and habit - averages 0.
+\n\nScores range -100 to 100: from no variation (a straight line, or circle), to optimally contrasting shapes.
+A random, truly mindless scribbler - which has no intent to change, but also no habits of motion - averages 0.
 \n\nHuman scores span a narrower range, roughly -25 to +15. Effortful play typically reaches -25; yet surpassing +15 is rare, as subtle doodling defaults inevitably creep into our scribbling.
 \n\nWhile you endeavor to vary curves as best you can, your signature habits lurk in the background,
 challenging your efforts. Even matching randomness can be quite difficult!"/>
