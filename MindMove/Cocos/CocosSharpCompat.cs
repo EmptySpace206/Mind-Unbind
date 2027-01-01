@@ -540,6 +540,15 @@ namespace CocosSharp
     {
         private readonly List<CCPrimitive> _primitives = new();
         private int _activePrimitiveCount;
+        private SKPicture _cachedPicture;
+        private bool _pictureDirty = true;
+        private float _cachedHeight;
+        private byte _cachedOpacity;
+
+        void InvalidatePicture()
+        {
+            _pictureDirty = true;
+        }
 
         public void DrawLine(CCPoint from, CCPoint to, float lineWidth, CCColor4B color, CCLineCap lineCap = CCLineCap.Butt)
         {
@@ -563,6 +572,7 @@ namespace CocosSharp
             }
 
             _activePrimitiveCount++;
+            InvalidatePicture();
         }
 
         public void DrawCircle(CCPoint center, float radius, CCColor4B color)
@@ -587,6 +597,7 @@ namespace CocosSharp
             }
 
             _activePrimitiveCount++;
+            InvalidatePicture();
         }
 
         public void DrawSolidCircle(CCPoint center, float radius, CCColor4B color, CCBlendMode blendMode = CCBlendMode.Alpha)
@@ -611,6 +622,7 @@ namespace CocosSharp
             }
 
             _activePrimitiveCount++;
+            InvalidatePicture();
         }
 
         public void DrawSolidRect(CCRect rect, CCColor4B color)
@@ -635,6 +647,7 @@ namespace CocosSharp
             }
 
             _activePrimitiveCount++;
+            InvalidatePicture();
         }
 
         public void Clear()
@@ -642,6 +655,7 @@ namespace CocosSharp
             // Retain command storage for the next redraw. Only the active prefix is rendered
             // or included in bounds; unused commands are reused rather than allocated each frame.
             _activePrimitiveCount = 0;
+            InvalidatePicture();
         }
 
         public override CCRect BoundingRect
@@ -674,11 +688,40 @@ namespace CocosSharp
 
         protected override void RenderSelf(SKCanvas canvas, float height)
         {
-            for (int i = 0; i < _activePrimitiveCount; i++)
+            if (_pictureDirty || _cachedPicture == null || _cachedHeight != height || _cachedOpacity != Opacity)
             {
-                var primitive = _primitives[i];
-                primitive.Draw(canvas, height, Opacity);
+                _cachedPicture?.Dispose();
+                _cachedPicture = null;
+
+                if (_activePrimitiveCount > 0)
+                {
+                    using var recorder = new SKPictureRecorder();
+                    SKCanvas recordingCanvas = recorder.BeginRecording(new SKRect(-100000, -100000, 100000, 100000));
+                    for (int i = 0; i < _activePrimitiveCount; i++)
+                    {
+                        _primitives[i].Draw(recordingCanvas, height, Opacity);
+                    }
+                    _cachedPicture = recorder.EndRecording();
+                }
+
+                _cachedHeight = height;
+                _cachedOpacity = Opacity;
+                _pictureDirty = false;
             }
+
+            if (_cachedPicture != null)
+            {
+                canvas.DrawPicture(_cachedPicture);
+            }
+        }
+
+        public override void Dispose()
+        {
+            _cachedPicture?.Dispose();
+            _cachedPicture = null;
+            _primitives.Clear();
+            _activePrimitiveCount = 0;
+            base.Dispose();
         }
     }
 
