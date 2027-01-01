@@ -218,7 +218,7 @@ namespace MindMove.Cocos
             {
                 foreach (GlitterDot dot in mIdleGlitterDots)
                 {
-                    dot.Clear();
+                    dot.Dispose();
                 }
                 mIdleGlitterDots.Clear();
             }
@@ -1107,6 +1107,7 @@ namespace MindMove.Cocos
                 {
                     if (mIdleGlitterDots[j].ShowOrHide(glitterNow))
                     {
+                        mIdleGlitterDots[j].Dispose();
                         mIdleGlitterDots.RemoveAt(j);
                         j--;
                     }

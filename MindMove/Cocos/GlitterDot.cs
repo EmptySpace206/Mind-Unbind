@@ -39,9 +39,10 @@ namespace MindMove.Cocos
         }
     }
 
-    public class GlitterDot
+    public class GlitterDot : IDisposable
     {
         DrawNode node;
+        bool mDisposed;
 
         readonly DrawPoint pt;
         readonly DrawPoint? travelPt;
@@ -92,9 +93,12 @@ namespace MindMove.Cocos
             node.IsColorModifiedByOpacity = true;
         }
 
-        ~GlitterDot()
+        public void Dispose()
         {
+            if (mDisposed) { return; }
             Clear();
+            mDisposed = true;
+            GC.SuppressFinalize(this);
         }
 
         public void Clear()

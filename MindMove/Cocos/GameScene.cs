@@ -590,8 +590,9 @@ namespace MindMove.Cocos
         {
             const int UpdateTicks = 5;
             mEngine = null;
+            mSimulator?.Dispose();
             mSimulator = null;
-            mScoredDraws.Clear();
+            DisposeScoredDraws();
 
             mEngine = new MovePredictionEngineExt(mMovesPerRound + mSeededMovesContinuity);
             mSimulator = new MoveSimulator(mDrawAreaBounds, (float)mUpdateDistance, TraceLineWidth, useVirtualization: !mNoVirtualization);
@@ -908,7 +909,7 @@ namespace MindMove.Cocos
                 mEngine = new MovePredictionEngineExt(mMovesPerRound);
 
                 ClearAllLines(true);
-                mScoredDraws.Clear();
+                DisposeScoredDraws();
 
                 mContinuityScoredDrawFirstMoveThisGame = 0;
 
@@ -932,7 +933,15 @@ namespace MindMove.Cocos
             }
             else if (mContinuitySeriesScores.Count > 0 && (mContinuityScoredDrawStartIndex > 0 || mContinuityScoredDrawEndIndex > 0) && mEngine != null)
             {
-                mScoredDraws = mScoredDraws.GetRange(mContinuityScoredDrawStartIndex, (mContinuityScoredDrawEndIndex - mContinuityScoredDrawStartIndex));
+                List<ScoredDraw> retainedScoredDraws = mScoredDraws.GetRange(mContinuityScoredDrawStartIndex, (mContinuityScoredDrawEndIndex - mContinuityScoredDrawStartIndex));
+                for (int j = 0; j < mScoredDraws.Count; j++)
+                {
+                    if (!retainedScoredDraws.Contains(mScoredDraws[j]))
+                    {
+                        mScoredDraws[j].Dispose();
+                    }
+                }
+                mScoredDraws = retainedScoredDraws;
 
                 List<double> directions = mEngine.GetDegreesHistory().GetRange(mContinuityScoredDrawStartIndex, (mContinuityScoredDrawEndIndex - mContinuityScoredDrawStartIndex));
                 List<double> tempDirStates = new List<double>();
@@ -1000,7 +1009,7 @@ namespace MindMove.Cocos
             mRedrawRankLabel = false;
             if (mRankBadge != null)
             {
-                mRankBadge.Deactivate();
+                mRankBadge.Dispose();
                 mRankBadge = null;
             }
 
@@ -2263,7 +2272,7 @@ namespace MindMove.Cocos
             {
                 for (int j = 0; j < mDetailsBadges.Count; j++)
                 {
-                    mDetailsBadges[j].Deactivate();
+                    mDetailsBadges[j].Dispose();
                     mDetailsBadges[j] = null;
                 }
                 mDetailsBadges.Clear();
@@ -2500,7 +2509,7 @@ namespace MindMove.Cocos
                     }
 
                     ClearAllLines(true);
-                    mScoredDraws.Clear(); // We do this so that the Ring state from the last game in indicated in Show Last Draw
+                    DisposeScoredDraws(); // We do this so that the Ring state from the last game in indicated in Show Last Draw
 
                     mResetMineCenters = true;
 
@@ -2524,7 +2533,7 @@ namespace MindMove.Cocos
                 }
 
                 ClearAllLines(true);
-                mScoredDraws.Clear();
+                DisposeScoredDraws();
 
                 mResetMineCenters = false;
                 StartNewRound();
@@ -3115,6 +3124,7 @@ namespace MindMove.Cocos
                     if (mIdleGlitterDots[j].ShowOrHide())
                     {
                         // We've drawn, then hidden, the glitter, so we're done with it.
+                        mIdleGlitterDots[j].Dispose();
                         mIdleGlitterDots.RemoveAt(j);
                     }
                 }
@@ -3501,6 +3511,7 @@ namespace MindMove.Cocos
                         if (mGlitterDots[j].ShowOrHide(glitterNow))
                         {
                             // ShowOrHide already clears its node when finished.
+                            mGlitterDots[j].Dispose();
                             mGlitterDots.RemoveAt(j);
                         }
                     }
@@ -3834,6 +3845,15 @@ namespace MindMove.Cocos
             {
                 sc.MakeInvisible(delete);
             }
+        }
+
+        void DisposeScoredDraws()
+        {
+            foreach (ScoredDraw sc in mScoredDraws)
+            {
+                sc.Dispose();
+            }
+            mScoredDraws.Clear();
         }
 
         const int LineRedrawOff = -1;

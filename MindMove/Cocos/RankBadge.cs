@@ -13,9 +13,10 @@ using CocosSharp;
 
 namespace MindMove.Cocos
 {
-    public class RankBadge
+    public class RankBadge : IDisposable
     {
         CCLayer mLayer;
+        bool mDisposed;
         ThemeColors mThemeColors;
 
         DrawPoint mCenter;
@@ -328,6 +329,7 @@ namespace MindMove.Cocos
                 mBadgeCircleRing.Clear();
                 mLayer.RemoveChild(mBadgeCircleRing);
                 mBadgeCircleRing.Cleanup();
+                mBadgeCircleRing.Dispose();
                 mBadgeCircleRing = null;
             }
 
@@ -336,6 +338,7 @@ namespace MindMove.Cocos
                 mBadgeCircleDots.Clear();
                 mLayer.RemoveChild(mBadgeCircleDots);
                 mBadgeCircleDots.Cleanup();
+                mBadgeCircleDots.Dispose();
                 mBadgeCircleDots = null;
             }
 
@@ -344,6 +347,7 @@ namespace MindMove.Cocos
                 mBadgeCircleBackground.Clear();
                 mLayer.RemoveChild(mBadgeCircleBackground);
                 mBadgeCircleBackground.Cleanup();
+                mBadgeCircleBackground.Dispose();
                 mBadgeCircleBackground = null;
             }
         }
@@ -358,9 +362,12 @@ namespace MindMove.Cocos
             mCenter = mOriginalCenter;
         }
 
-        ~RankBadge()
+        public void Dispose()
         {
+            if (mDisposed) { return; }
             Deactivate();
+            mDisposed = true;
+            GC.SuppressFinalize(this);
         }
     }
 }

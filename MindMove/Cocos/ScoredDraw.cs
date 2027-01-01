@@ -6,9 +6,10 @@ using CocosSharp;
 
 namespace MindMove.Cocos
 {
-    public class ScoredDraw
+    public class ScoredDraw : IDisposable
     {
         static int s_reAddZOrderCounter = 10_000;
+        bool mDisposed;
 
         public List<DrawPoint> pts { get; private set; }
 
@@ -45,10 +46,14 @@ namespace MindMove.Cocos
             }
         }
 
-        ~ScoredDraw()
+        public void Dispose()
         {
+            if (mDisposed) { return; }
+
             MakeInvisible(true);
             pts.Clear();
+            mDisposed = true;
+            GC.SuppressFinalize(this);
         }
 
         public void Draw(bool drawAngles = false, DrawColor? angleColor = null, float angleWidth = 1, bool visible = true)

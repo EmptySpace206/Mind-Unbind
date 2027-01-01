@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 
 namespace MindMove.Cocos
 {
-    public class MoveSimulator
+    public class MoveSimulator : IDisposable
     {
         public enum SimMode
         {
@@ -72,9 +72,10 @@ namespace MindMove.Cocos
             mUseVirtualization = useVirtualization;
         }
 
-        ~MoveSimulator()
+        public void Dispose()
         {
-            if (mScoredDraws != null) { mScoredDraws.Clear(); }
+            ClearScoredDraws();
+            GC.SuppressFinalize(this);
         }
 
         public bool SimMove(SimMode mode, double distance, ref CCLayer layer, ref ShortTouchHistory history, ref MovePredictionEngineExt engine, ThemeColors themeColors = null)
@@ -363,7 +364,7 @@ namespace MindMove.Cocos
                 mScoredDraws[mScoredDraws.Count - 1].Draw();
                 if (mScoredDraws.Count >= historyDepth)
                 {
-                    mScoredDraws[mScoredDraws.Count - historyDepth].MakeInvisible(true);
+                    mScoredDraws[mScoredDraws.Count - historyDepth].Dispose();
                     mScoredDraws.RemoveAt(mScoredDraws.Count - historyDepth);
                 }
             }
@@ -377,7 +378,7 @@ namespace MindMove.Cocos
                 {
                     for (int j = 0; j < mScoredDraws.Count; j++)
                     {
-                        mScoredDraws[j].MakeInvisible(true);
+                        mScoredDraws[j].Dispose();
                     }
                 }
                 catch { }
