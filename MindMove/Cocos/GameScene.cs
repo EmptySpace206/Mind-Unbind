@@ -57,7 +57,6 @@ namespace MindMove.Cocos
         const double HistoryScrollPercent = 0.1;
         const double ScoringMoveSequenceSearchStart = 0.25;
         const double MSPerMoveTimeLimit = 300;
-        const double MSPerMoveTimeLimitSeeded = MSPerMoveTimeLimit * 2;
         const double MSPerMoveTimeLimitLongGame = MSPerMoveTimeLimit / ((double)LongGameMovesPerRound / (double)DefaultMovesPerRound);
         long mTimeRemainingTicks;
         long mRoundStartTicks;
@@ -376,6 +375,7 @@ namespace MindMove.Cocos
             }
 
             mMineManager = new MineManager(mLayer, mThemeColors, mPlayMode);
+            mMineManager.EnableDisableMines(mPlayMode == PlayMode.Continuity);
         }
 
         public override void OnEnterTransitionDidFinish()
@@ -1127,8 +1127,9 @@ namespace MindMove.Cocos
                 (mMovesPerRound != mMovesRemaining && mMovesRemaining != 0) && 
                 mPlayMode != PlayMode.VoidStormV2))
             {
-                long maxTicks = (long)(mMovesPerRound * (mLongGameEnabled ? MSPerMoveTimeLimitLongGame : MSPerMoveTimeLimit) * TimeSpan.TicksPerMillisecond);
-                if (IsInContinuitySeries()) { maxTicks += (long)(mSeededMovesContinuity * MSPerMoveTimeLimitSeeded * TimeSpan.TicksPerMillisecond); }
+                int timedMoveCount = mMovesPerRound;
+                if (IsInContinuitySeries()) { timedMoveCount += mSeededMovesContinuity; }
+                long maxTicks = (long)(timedMoveCount * (mLongGameEnabled ? MSPerMoveTimeLimitLongGame : MSPerMoveTimeLimit) * TimeSpan.TicksPerMillisecond);
                 mTimeRemainingTicks = maxTicks - (DateTime.UtcNow.Ticks - mRoundStartTicks);
 
                 if (mTimeRemainingTicks <= 0)
@@ -3435,7 +3436,7 @@ namespace MindMove.Cocos
                         mMineManager.RemoveRandomMines(1, skipLastAdded: true);
                     }
                 }
-                else // Standard or Continuity 
+                else if (mPlayMode == PlayMode.Standard)
                 {
                     bool spawn = false;
                     int currentMineCount = mMineManager.GetCurrentMineCount();
