@@ -41,7 +41,8 @@ namespace MindMove.Cocos
 
         int mMovesPerRound;
         const int DefaultMovesPerRound = 300;
-        int[] TutorialMovesPerRoundCycle = { 80, 50, 30, 450, 300, 120 };
+        const int DefaultTutorialMovesPerRound = 80;
+        int[] TutorialMovesPerRoundCycle = { DefaultTutorialMovesPerRound, 50, 30, 450, 300, 120 };
         int mTutorialMovesPerRoundIndex = 0;
         const int VoidStormMovesPerRond = 300;
         const int LongGameMovesPerRound = 450;
@@ -75,6 +76,7 @@ namespace MindMove.Cocos
         DrawLabel mControlLabel = null;
         DrawLabel mExtraInfoLabel = null;
         DrawLabel mExtraInfoLabel2 = null;
+        DrawLabel mTutorialMoveCountLabel = null;
         DrawLabel mRoundStatusLabel = null;
         DrawLabel mRoundStatusHiddenInfoLabel = null;
 
@@ -420,6 +422,7 @@ namespace MindMove.Cocos
             mRetainedDrawHistory?.Dispose();
             ClearRoundStatus();
             mLayer.RemoveAllChildren();
+            mTutorialMoveCountLabel = null;
             mHitActiveBox = false;
 
             if (mPlayMode == PlayMode.Continuity)
@@ -962,6 +965,7 @@ namespace MindMove.Cocos
             mLayer.RemoveChild(mHeaderText);
             mLayer.RemoveChild(mExtraInfoLabel);
             mLayer.RemoveChild(mExtraInfoLabel2);
+            HideTutorialMoveCountLabel();
             mLayer.RemoveChild(mColorPicker);
 
             mLineRedrawIndex = LineRedrawOff;
@@ -1599,10 +1603,29 @@ namespace MindMove.Cocos
             }
         }
 
+        void HideTutorialMoveCountLabel()
+        {
+            if (mTutorialMoveCountLabel != null)
+            {
+                mLayer.RemoveChild(mTutorialMoveCountLabel);
+                mTutorialMoveCountLabel = null;
+            }
+        }
+
         void CreateLabels()
         {
             // CLEAN: Make parameters for locations of labels
             SetPlayModeLabels();
+
+            if (mExperimentMode && mLastFinalScore != 0 && mBestScore > 0)
+            {
+                mTutorialMoveCountLabel = new DrawLabel("Tap score circle\nto change move count", "Arial", MediumFontSize * 0.9f, CCLabelFormat.SystemFont);
+                mTutorialMoveCountLabel.Color = new CCColor3B(ThemeColors.AdjustColorsForMultipler(1.1, mThemeColors.TextColor1));
+                mTutorialMoveCountLabel.PositionX = mScoreCircleTop.X;
+                mTutorialMoveCountLabel.PositionY = mScoreCircleTop.Y - (ScoreCircleRadius * 1.65f);
+                mTutorialMoveCountLabel.HorizontalAlignment = CCTextAlignment.Center;
+                mLayer.AddChild(mTutorialMoveCountLabel);
+            }
 
             DrawControlLabel();
 
@@ -2434,7 +2457,7 @@ namespace MindMove.Cocos
                 if (mExperimentMode)
                 {
                     mTutorialMovesPerRoundIndex++;
-                    if (mTutorialMovesPerRoundIndex > TutorialMovesPerRoundCycle.Length)
+                    if (mTutorialMovesPerRoundIndex >= TutorialMovesPerRoundCycle.Length)
                     {
                         mTutorialMovesPerRoundIndex = 0;
                     }
@@ -2630,6 +2653,7 @@ namespace MindMove.Cocos
                 // Since we're showing last draw, remove the rank label if needed, and header text
                 CleanRankLabelContent();
                 if (mHeaderText != null) { mHeaderText.Text = ""; }
+                HideTutorialMoveCountLabel();
 
                 if (!mShowingSpecialDetails || mControlLabel.Text == ShowLastDraw)
                 {
@@ -3678,7 +3702,8 @@ namespace MindMove.Cocos
                 // Make the angles a weighted moving average.
                 double relativeAngle = (mLatestRelativeAngle / 180.0);
                 double latestAvgRelativeAngle;
-                if (mExperimentMode)
+                bool useRelativeAngleAveraging = !mExperimentMode || mMovesPerRound > DefaultTutorialMovesPerRound;
+                if (!useRelativeAngleAveraging)
                 {
                     latestAvgRelativeAngle = relativeAngle;
                 }
