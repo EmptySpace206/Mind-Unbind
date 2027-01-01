@@ -58,31 +58,15 @@ namespace MindMove.Cocos
 
             if (colorIndex == 1)
             {
-                // Summer sunset
-                Color1 = new DrawColor(255, 166, 73);
-                Color2 = new DrawColor(3, 201, 226);
-                Color3 = new DrawColor(208, 69, 129);
+                // Dahnya's theme
+                Color1 = new DrawColor(0, 192, 192);
+                Color2 = new DrawColor(253, 99, 70);
+                Color3 = new DrawColor(95, 0, 191);
 
-                BackgroundColor = ThemeColors.AdjustColorsForMultipler(0.12, 191, 161, 148);
+                BackgroundColor = ThemeColors.AdjustColorsForMultipler(0.12, 74, 119, 255);
                 mOverrideBackground = true;
-
-                DualColorGradient = true;
             }
             else if (colorIndex == 2)
-            {
-                // Chillwave theme
-                Color1 = new DrawColor(0, 237, 213);
-                Color2 = new DrawColor(212, 64, 212);
-                Color3 = new DrawColor(75, 0, 255);
-            }
-            else if (colorIndex == 3)
-            {
-                // Primary colors
-                Color1 = new DrawColor(16, 255, 16);
-                Color2 = new DrawColor(48, 48, 255);
-                Color3 = new DrawColor(255, 16, 16);
-            }
-            else if (colorIndex == 4)
             {
                 // Meditation theme
                 Color1 = new DrawColor(123, 197, 223);
@@ -93,6 +77,20 @@ namespace MindMove.Cocos
                 mOverrideBackground = true;
 
                 DualColorGradient = true;
+            }
+            else if (colorIndex == 3)
+            {
+                // Primary colors
+                Color1 = new DrawColor(16, 255, 16);
+                Color2 = new DrawColor(48, 48, 255);
+                Color3 = new DrawColor(255, 16, 16);
+            }
+            else if (colorIndex == 4)
+            {
+                // Chillwave theme
+                Color1 = new DrawColor(0, 237, 213);
+                Color2 = new DrawColor(212, 64, 212);
+                Color3 = new DrawColor(75, 0, 255);
             }
             else if (colorIndex == 5)
             {
@@ -107,6 +105,8 @@ namespace MindMove.Cocos
                 Color1 = new DrawColor(161, 169, 180);
                 Color2 = new DrawColor(140, 140, 140);
                 Color3 = new DrawColor(120, 136, 154);
+
+                DualColorGradient = true;
             }
             else if (colorIndex == 7)
             {
@@ -178,13 +178,15 @@ namespace MindMove.Cocos
             {
                 mColorIndex = 0;
 
-                // Dahnya's theme
-                Color1 = new DrawColor(0, 192, 192);
-                Color2 = new DrawColor(253, 99, 70);
-                Color3 = new DrawColor(95, 0, 191);
+                // Summer sunset
+                Color1 = new DrawColor(255, 166, 73);
+                Color2 = new DrawColor(3, 201, 226);
+                Color3 = new DrawColor(208, 69, 129);
 
-                BackgroundColor = ThemeColors.AdjustColorsForMultipler(0.12, 74, 119, 255);
+                BackgroundColor = ThemeColors.AdjustColorsForMultipler(0.12, 191, 161, 148);
                 mOverrideBackground = true;
+
+                DualColorGradient = true;
             }
 
             AveragedColor = new DrawColor(
