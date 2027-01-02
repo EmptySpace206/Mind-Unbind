@@ -156,7 +156,7 @@ namespace MindMove.Cocos
         float DefaultGlitterRadiius;
         readonly float MinGlitterRadius = 2.0f;
 
-        const float TraceLineWidthBaseOfScoreCircle = 0.02f;
+        const float TraceLineWidthBaseOfScoreCircle = 0.0222f;
         float TraceLineWidth;
         const float MinTraceLineWidth = 1.0f;
 
@@ -3670,7 +3670,7 @@ namespace MindMove.Cocos
 
         void DrawTraceLine(float x1, float y1, float x2, float y2)
         {
-            float traceLineWidth = TraceLineWidth;
+            float traceLineWidth = TraceLineWidth * (float)Math.Pow((double)DefaultMovesPerRound / Math.Max(1, mMovesPerRound), 0.25);
             List<DrawPoint> lastStatePath = mHistory.GetLastDirStatePoints();
 
             if (!mSnapGridMode)
@@ -3740,8 +3740,8 @@ namespace MindMove.Cocos
                 }
 
                 // Scale the line color based on score.
-                double factor = 0.4;
-                if (lineColorMultScore < 0) { factor *= 2.25; } 
+                double factor = 0.45;
+                if (lineColorMultScore < 0) { factor *= 2; } 
                 double colorMult = 1.0 + (lineColorMultScore * factor);
                 if (colorMult < 0.1) { colorMult = 0.1; }
 

@@ -74,17 +74,8 @@ namespace MindMove.Cocos
                 actualColor = ThemeColors.AdjustColorsForMultipler(colorMult, actualColor);
             }
 
-            DrawColor shadowColor = ThemeColors.ReduceColorForMultiplierCheap(0.667, actualColor);
-
             for (int j = 0; j < pts.Count - 1; j++)
             {
-                // Draw shadow first, then foreground for each segment.
-                line.DrawLine(
-                    from: pts[j],
-                    to: pts[j + 1],
-                    color: shadowColor,
-                    lineWidth: width * 1.5f,
-                    lineCap: CCLineCap.Round);
                 line.DrawLine(
                     from: pts[j],
                     to: pts[j + 1],
